@@ -1,82 +1,74 @@
-# MechKeys
+<img src="installer/mechkeys.png" width="28" height="28" alt="" align="middle"> **MechKeys** <sub>README / v1.7.1</sub>
 
-**System-wide mechanical keyboard sounds for Windows and Linux.**
+# The switch you chose,<br> everywhere you type.
+
+**System-wide mechanical keyboard sounds for Windows and Linux.** Every keypress sounds like the switch you chose — in the browser, Word, Discord, a game, or your IDE. Eleven licensed packs, a 48-voice mixer, no account, no telemetry, no typed text.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Packs](https://img.shields.io/badge/sound%20packs-11-a94f2c)
 
-MechKeys turns every keypress into the sound of the switch you chose — in the browser, Word, Discord, a game, or your IDE. Global capture, a low-latency PortAudio mixer, and eleven licensed packs. No account, no telemetry, no typed text.
+**Download:** [GitHub Releases](https://github.com/sumanthrmalagar/MechKeys/releases) — Windows portable zip and installer, Linux tar.gz and .deb. **Source:** [sumanthrmalagar/MechKeys](https://github.com/sumanthrmalagar/MechKeys)
 
-**Download:** [GitHub Releases](https://github.com/sumanthrmalagar/MechKeys/releases) — Windows portable zip and installer, Linux tar.gz and .deb.
+[![MechKeys Pack Manager listing eleven packs with Cherry MX Blue selected and its license and provenance shown](assets/screenshots/pack-manager.png)](assets/screenshots/pack-manager.png)
 
-**Repository:** [sumanthrmalagar/MechKeys](https://github.com/sumanthrmalagar/MechKeys)
+*Pack Manager · Cherry MX Blue. Screenshots use the Paper preview palette; the app follows the OS light/dark theme by default.*
 
-![MechKeys Settings, Sound tab, in the Paper preview theme](assets/screenshots/sound.png)
+| Default pack | Mixer | Capture | Telemetry |
+| --- | --- | --- | --- |
+| Cherry MX Blue | 48 voices | Raw Input · evdev | None |
 
-*Screenshots show the Paper preview palette; the app follows the OS light/dark theme by default.*
+## What it does
 
-**11 sound packs · 48 voices · 9 key groups · no telemetry**
+MechKeys is a tray app, not a driver. It listens system-wide, routes each key to a category, and plays a sample from the active pack. It never blocks or modifies a keystroke.
 
-## A settings window, not a control panel.
+- **Sound everywhere.** Works in the browser, Word, Discord, a game, or an IDE. Windows uses a keyboard-only Raw Input worker; Linux reads evdev on X11 and Wayland.
+- **Eleven packs, licensed.** Cherry MX Blue ships as the default. Ten MIT packs and one CC0 pack, each with its creator, source, and license document attached.
+- **A mixer, not a player.** Up to 48 voices, pitch and stereo variation, pack-level normalization, and a selectable WASAPI, PipeWire, PulseAudio, or ALSA output.
+- **No typed text. No telemetry.** The hook classifies a key into a sound category and discards the character. Per-app auto-mute matches executable names only.
 
-The window follows the OS light or dark theme, scales for high DPI, and keeps every control on one scrollable page. The pack manager keeps the license next to the sound.
+## How a key becomes a sound
 
-| Pack manager | Categories |
-|:---:|:---:|
-| [![MechKeys Pack Manager](assets/screenshots/pack-manager.png)](assets/screenshots/pack-manager.png) | [![MechKeys Categories tab](assets/screenshots/categories.png)](assets/screenshots/categories.png) |
+A key event is captured before the focused app sees it. The router applies your category, hold-repeat, and device filters; the active pack supplies a sample; the mixer renders it to the system output.
 
-<details>
-<summary>More screens: Sound pack, Automation, About</summary>
+![Signal path diagram: keyboard, key router, sound pack, PortAudio mixer, audio output](assets/diagrams/signal-path.svg)
 
-**Sound pack**
-
-![MechKeys Sound pack tab](assets/screenshots/sound-pack.png)
-
-**Automation**
-
-![MechKeys Automation tab](assets/screenshots/automation.png)
-
-**About**
-
-![MechKeys About window](assets/screenshots/about.png)
-
-</details>
-
-## Capture. Shape. Play.
+*The signal path. Capture → route → pack → mix → output.*
 
 | Capture | Shape | Play |
 | --- | --- | --- |
-| Global keyboard capture. A keyboard-only Raw Input worker on Windows; evdev on Linux. | The router applies your category, hold-repeat, and pitch choices, then selects a sample from the active pack. | Up to 48 voices through WASAPI, PipeWire, PulseAudio, or ALSA — with no editor in the middle. |
+| A keyboard-only Raw Input worker on Windows; evdev on Linux. The Windows worker ignores software-injected keys, and the character never leaves the hook. | Nine key groups, hold-repeat, pitch drift, stereo variation, per-device allow and exclude lists, and the active pack. | Up to 48 voices through WASAPI, PipeWire, PulseAudio, or ALSA. Fast typing overlaps instead of cutting the previous click. |
 
-The original project only reacted inside VS Code. MechKeys captures globally, so it works system-wide.
+## A settings window, not a control panel.
 
-![Signal path: keyboard, key router, sound pack, PortAudio mixer, audio output](assets/diagrams/signal-path.svg)
+One scrollable page, one Save button. The window follows the OS light or dark theme, scales for high DPI, and keeps the license next to the sound.
+
+| Settings · Sound<br><sub>Volume · pitch · key-up</sub> | Sound pack<br><sub>License · attribution</sub> |
+|:---:|:---:|
+| [![MechKeys Settings, Sound tab, with volume, pitch variation, key-up volume, and hold-repeat controls](assets/screenshots/sound.png)](assets/screenshots/sound.png) | [![MechKeys Settings, Sound pack tab, showing the Cherry MX Blue creator, MIT license, source, and verified status](assets/screenshots/sound-pack.png)](assets/screenshots/sound-pack.png) |
 
 <details>
-<summary>Detailed architecture</summary>
+<summary><strong>More screens:</strong> Categories, Automation, About</summary>
 
-![Architecture: Windows Raw Input and Linux evdev feed a key router, sound pack, PortAudio mixer, and audio output](assets/diagrams/vertical-architecture.svg)
-
-A key event is captured before the UI toolkit sees it. The router applies category, hold-repeat, and device filters; the pack supplies samples; the mixer renders up to 48 voices. Output is the system default or a selected device.
+| Categories<br><sub>Nine groups · gain</sub> | Automation<br><sub>Process names only</sub> | About<br><sub>Device · latency · cache</sub> |
+|:---:|:---:|:---:|
+| [![MechKeys Settings, Categories tab, listing nine key groups with gain sliders](assets/screenshots/categories.png)](assets/screenshots/categories.png) | [![MechKeys Settings, Automation tab, with per-app auto-mute, microphone mute, and opt-in mouse click sounds](assets/screenshots/automation.png)](assets/screenshots/automation.png) | [![MechKeys About window showing version 1.7.1, output device, sample rate, latency, and diagnostics links](assets/screenshots/about.png)](assets/screenshots/about.png) |
 
 </details>
 
 ## Eleven packs. One default.
 
-Cherry MX Blue ships as the default. The library also covers Alps, Topre, Gateron, Kailh, IBM, NovelKeys, AULA, and GravaStar — ten MIT packs and one CC0, each with its license and source attached.
+Cherry MX Blue ships as the default. The library covers Alps, AULA, Cherry, Gateron, GravaStar, IBM, Kailh, NovelKeys, and Topre. Ten packs are MIT; AULA F75 Max is CC0.
 
 ![Samples per pack: GravaStar V75 208, Cherry MX Blue 99, Cherry MX Brown 99, Topre Purple Hybrid 99, AULA F75 Max 61, Alps SKCM Blue 13](assets/diagrams/pack-samples.svg)
 
-*Six of eleven packs shown. The five remaining packs ship with 12–13 samples. Sample count is not a ranking; it is a texture.*
-
-<details>
-<summary>Full pack list</summary>
+*Six of eleven shown. The five remaining packs ship with 12–13 samples. Sample count is not a ranking; it is a texture.*
 
 | Pack | Samples | License |
 | --- | ---: | --- |
 | GravaStar V75 | 208 | MIT |
-| Cherry MX Blue **default** | 99 | MIT |
+| **Cherry MX Blue** (default) | 99 | MIT |
 | Cherry MX Brown | 99 | MIT |
 | Topre Purple Hybrid | 99 | MIT |
 | AULA F75 Max | 61 | CC0-1.0 |
@@ -87,24 +79,34 @@ Cherry MX Blue ships as the default. The library also covers Alps, Topre, Gatero
 | Kailh Box Navy | 12 | MIT |
 | NovelKeys Cream | 12 | MIT |
 
-</details>
+**Bring your own.** Import a native, community V2, or V1 pack, or scaffold one with `--create-pack`. The full manifest is in [PACK_SCHEMA.md](PACK_SCHEMA.md).
 
-## What you get
+**License next to the sound.** Every pack carries its creator, source, and license document. The release build refuses an unapproved folder; evidence is in [AUDIO_LICENSE_AUDIT.md](AUDIO_LICENSE_AUDIT.md) and [sounds/packs/THIRD_PARTY_NOTICES.md](sounds/packs/THIRD_PARTY_NOTICES.md).
 
-| Feature | Detail |
+## Install
+
+Use a release build, or run the source with Python 3.10+. Windows 10/11 or a modern Linux desktop and a working audio output are required.
+
+| Windows 10 / 11<br><sub>Self-signed; verify the checksum.</sub> | Linux · X11 / Wayland<br><sub>Input group access required.</sub> |
 | --- | --- |
-| **Global capture** | Keyboard-only Raw Input worker on Windows; evdev on Linux. Works in the browser, Word, Discord, a game, or an IDE. |
-| **Sound packs** | Eleven bundled packs, plus native, community V2/V1, and folder import. Cherry MX Blue is the default. |
-| **Mixer** | 48 concurrent voices, pitch and stereo variation, pack-level normalization, WASAPI / PipeWire / PulseAudio / ALSA. |
-| **Automation** | Per-app auto-mute, microphone mute, and opt-in mouse click sounds. |
-| **Privacy** | No account, no telemetry, no typed text. Process-name matching only. |
-| **Release** | Windows zip and installer, Linux tar.gz and .deb, SHA-256 checksums, self-signed certificate. |
+| Portable zip or Setup.exe<br>[Download latest](https://github.com/sumanthrmalagar/MechKeys/releases) · [Build from source](#start-in-one-minute) | tar.gz or .deb<br>[Download latest](https://github.com/sumanthrmalagar/MechKeys/releases) · [Build from source](#start-in-one-minute) |
 
-## Start in one minute
+Every release includes SHA-256 checksums and `SIGNING_STATUS.txt`. Verify before running; SmartScreen may still warn. Read [SECURITY.md](SECURITY.md) for the full policy.
 
-Use a release build, or run the source with Python 3.10+. Windows 10/11 or a modern Linux desktop and a working audio output device are required.
+### First run
 
-**Windows**
+**Windows.** The binaries are self-signed. SmartScreen may warn: choose **More info → Run anyway**, or verify the SHA-256 and certificate thumbprint first.
+
+**Linux.** Global capture reads `/dev/input/event*`. Add your user to the `input` group, then log out and back in:
+
+```bash
+sudo usermod -aG input "$USER"
+# log out and back in (or run: newgrp input)
+```
+
+### Start in one minute
+
+**Windows · PowerShell**
 
 ```powershell
 git clone https://github.com/sumanthrmalagar/MechKeys.git
@@ -112,7 +114,7 @@ cd MechKeys
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Launch
 ```
 
-**Linux**
+**Linux · shell**
 
 ```bash
 git clone https://github.com/sumanthrmalagar/MechKeys.git
@@ -122,51 +124,76 @@ python3 -m venv .venv
 .venv/bin/python main.py
 ```
 
-On Linux, grant read access to `/dev/input/event*` first:
-
-```bash
-sudo usermod -aG input "$USER"
-# log out and back in (or run: newgrp input)
-```
-
 The full install, autostart, and packaging notes are under [Install / autostart](#install--autostart) and [Linux](#linux).
 
-## Trust is part of the download
+## Trust is part of the download.
 
-**Self-signed, disclosed.** Windows binaries are **self-signed** with the project certificate. The release includes `MechKeys-code-signing.cer` and `SIGNING_STATUS.txt`; verify the SHA-256 checksum and the certificate thumbprint before running. SmartScreen may still warn. The certificate is not trusted by default.
+The app is local, the source is open, and the release is explicit about what is signed and what is not.
 
-**No telemetry.** No account, no usage reporting, no typed characters. Per-app auto-mute reads the foreground process name only.
+> **Self-signed, disclosed.** Windows binaries are **self-signed** with the project certificate. The release includes `MechKeys-code-signing.cer` and `SIGNING_STATUS.txt`; verify the SHA-256 checksum and the certificate thumbprint before running. SmartScreen may still warn. The certificate is not trusted by default.
+>
+> **No telemetry.** No account, no usage reporting, no typed characters.
+>
+> **Process names only.** Per-app auto-mute reads the foreground process name only; window titles are never read.
+>
+> **MIT, including the source.** The app is MIT licensed; bundled packs are ten MIT and one CC0, with attribution and license evidence next to each pack.
 
-**MIT, including the source.** The app is MIT licensed; bundled packs are ten MIT and one CC0, with attribution and license evidence next to each pack.
+![Release path diagram: version tag, validation, packaging, checksums and signing, draft release](assets/diagrams/release-flow.svg)
 
-### Verification
-
-![Release path: version tag, validate, package, checksums, draft release](assets/diagrams/release-flow.svg)
+*The release path. Tag → validate → package → verify → draft.*
 
 A `v*` tag starts a draft-only release. The workflow refuses a tag that does not match `mechkeys/__init__.py`, builds both platforms, verifies every SHA-256 manifest, signs the Windows artifacts, and leaves the publish decision to a maintainer.
 
-Download `SHA256SUMS-<version>.txt` and `SIGNING_STATUS.txt` from the release and compare them before running. See [SECURITY.md](SECURITY.md) for the full policy and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled software and pack notices.
+Compare `SHA256SUMS-<version>.txt` and `SIGNING_STATUS.txt` from the release before running. See [SECURITY.md](SECURITY.md) for the full policy and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled software and pack notices.
 
-## Privacy
+## Architecture
 
-No account. No telemetry. No typed text. Per-app auto-mute matches process names only; window titles are never read. Microphone mute restores your own mute state when the call ends. Read [Limitations and privacy](#limitations-and-privacy) for the details.
+Windows Raw Input and Linux evdev feed a key router. The router selects from the active pack; the PortAudio mixer renders up to 48 voices; output goes to the system default or a selected device.
 
-## Full documentation
+<details>
+<summary><strong>Detailed architecture</strong> — Raw Input · evdev · 48 voices</summary>
 
-- [Install / autostart](#install--autostart)
-- [Linux](#linux)
-- [Tray controls](#tray-controls)
-- [Configuration](#configuration)
-- [Sound packs](#sound-packs)
-- [CLI](#cli)
-- [Troubleshooting](#troubleshooting)
-- [Limitations and privacy](#limitations-and-privacy)
-- [Development](#development)
-- [Credits](#credits)
-- [Contributing](#contributing)
-- [License](#license)
+![Architecture diagram: Windows Raw Input and Linux evdev feed a key router, sound pack, 48-voice PortAudio mixer, and audio output](assets/diagrams/vertical-architecture.svg)
+
+*Engine and capture. Keyboard only; no mouse in the worker.*
+
+The Windows worker is keyboard-only and runs in a separate process, so the UI toolkit cannot take over Raw Input registration. It filters injected keys and restarts with backoff. If it cannot start, MechKeys falls back to the pynput hook. The router discards the character and keeps only the category.
+
+</details>
+
+## Support & resources
+
+Start with the docs, then open an issue. The full reference continues below.
+
+### Documentation
+
+- [Install / autostart](#install--autostart) — shortcuts, repair, uninstall.
+- [Linux](#linux) — evdev access, tray, packages.
+- [Tray controls](#tray-controls) — every menu item, volume, profiles, pause.
+- [Configuration](#configuration) — every config key and portable mode.
+- [Sound packs](#sound-packs) — format, import, licensing.
+- [CLI](#cli) — flags and the local control channel.
+- [Troubleshooting](#troubleshooting) — no sound, no tray, hotkeys.
+- [Limitations and privacy](#limitations-and-privacy) — what is not captured, and why.
+- [Development](#development) — setup, tests, packaging.
+
+### Project
+
+- [Releases](https://github.com/sumanthrmalagar/MechKeys/releases) — Windows, Linux, checksums, signing status.
+- [Security policy](SECURITY.md) — private vulnerability reporting and scope.
+- [Third-party notices](THIRD_PARTY_NOTICES.md) — bundled software notices.
+- [Pack notices](sounds/packs/THIRD_PARTY_NOTICES.md) — licenses and attribution for bundled packs.
+- [Pack schema](PACK_SCHEMA.md) — manifest, samples, normalization.
+- [License](LICENSE) — MIT, including the source.
+- [Issues](https://github.com/sumanthrmalagar/MechKeys/issues) — bugs, ideas, diagnostics.
+- [Contributing](#contributing) — tests, lint, type check, validation.
+- [Credits](#credits) — project, pack, and software credits.
 
 ---
+
+## Full reference
+
+The sections below carry every configuration key, CLI flag, and troubleshooting step. The landing page is above; this is the manual.
 
 ## Install / autostart
 
@@ -1111,18 +1138,26 @@ tests/                  unit + live tests + manual audio benchmark
 
 Issues and pull requests are welcome at
 [sumanthrmalagar/MechKeys](https://github.com/sumanthrmalagar/MechKeys/issues).
-Please run the unit tests described in [Development](#development) before
-opening a PR.
+Run the unit tests, Ruff, Mypy, and `--validate` before opening a pull request;
+the commands are in [Development](#development).
 
 Keep changes focused, and update `sounds/packs/THIRD_PARTY_NOTICES.md` if you add
-or change a bundled sound pack, or `THIRD_PARTY_NOTICES.md` if you add or
-change a software dependency.
+or change a bundled sound pack, or `THIRD_PARTY_NOTICES.md` if you add or change
+a software dependency. Security reports go through [SECURITY.md](SECURITY.md),
+not the public issue tracker.
 
 ---
 
 ## License
 
-MechKeys itself is MIT licensed; see [`LICENSE`](LICENSE). Bundled sound packs
-are third-party works with their own licenses and attribution requirements; see
+MechKeys itself is MIT licensed, including the source; see [`LICENSE`](LICENSE).
+Bundled sound packs are third-party works with their own licenses and attribution
+requirements: ten MIT and one CC0. See
 [`sounds/packs/THIRD_PARTY_NOTICES.md`](sounds/packs/THIRD_PARTY_NOTICES.md)
-before redistributing any audio.
+before redistributing any audio. MechKeys' MIT license does not grant rights to
+third-party audio.
+
+MechKeys is not affiliated with or endorsed by any keyboard or switch
+manufacturer. Brand names describe the recorded switches.
+
+*MechKeys 1.7.1 · MIT · Windows & Linux.*
