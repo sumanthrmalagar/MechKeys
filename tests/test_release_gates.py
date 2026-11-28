@@ -187,6 +187,10 @@ class SoundPackReleaseGateTests(unittest.TestCase):
         self.assertIn("MECHKEYS_SIGN_SELF_SIGNED", windows)
         self.assertIn("SELF-SIGNED", windows)
         self.assertIn("MechKeys-code-signing.cer", windows)
+        # certutil's root-store add needs interactive consent and hangs on a
+        # headless runner; the trust stores must be written non-interactively.
+        self.assertIn("Import-Certificate", windows)
+        self.assertNotIn("addstore", windows)
 
     def test_signing_timestamp_url_is_valid(self):
         ps1 = (ROOT / "build-release.ps1").read_text(encoding="utf-8")
