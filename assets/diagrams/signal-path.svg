@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" role="img" aria-labelledby="signal-title signal-desc">
+  <title id="signal-title">MechKeys signal path</title>
+  <desc id="signal-desc">A key event from the keyboard enters the key router, selects a sound pack, is mixed by the 48-voice PortAudio engine, and leaves through the system audio output.</desc>
+  <defs>
+    <marker id="signal-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#6b6258"/>
+    </marker>
+  </defs>
+  <rect width="880" height="220" fill="#f4efe6"/>
+
+  <!-- engine zone -->
+  <rect x="178" y="48" width="538" height="120" rx="8" fill="rgba(43,38,33,0.02)" stroke="rgba(43,38,33,0.14)" stroke-width="0.8" stroke-dasharray="4,4"/>
+  <text x="447" y="62" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="7" font-weight="500" letter-spacing="0.14em">MECHKEYS ENGINE</text>
+
+  <!-- connectors, drawn before nodes -->
+  <g fill="none" stroke="#6b6258" stroke-width="1.2" marker-end="url(#signal-arrow)">
+    <line x1="166" y1="108" x2="190" y2="108"/>
+    <line x1="344" y1="108" x2="368" y2="108"/>
+    <line x1="522" y1="108" x2="546" y2="108"/>
+    <line x1="700" y1="108" x2="724" y2="108"/>
+  </g>
+
+  <!-- keyboard -->
+  <g>
+    <rect x="16" y="76" width="150" height="64" rx="6" fill="#fffbf4" stroke="#c9bda9" stroke-width="1"/>
+    <text x="91" y="98" text-anchor="middle" fill="#2b2621" font-family="'Segoe UI Variable Text','Segoe UI',sans-serif" font-size="12" font-weight="600">Keyboard</text>
+    <text x="91" y="114" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="8.5">Raw Input · evdev</text>
+    <text x="91" y="130" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="6.5" letter-spacing="0.12em">GLOBAL CAPTURE</text>
+  </g>
+
+  <!-- router -->
+  <g>
+    <rect x="194" y="76" width="150" height="64" rx="6" fill="#fffbf4" stroke="#c9bda9" stroke-width="1"/>
+    <text x="269" y="98" text-anchor="middle" fill="#2b2621" font-family="'Segoe UI Variable Text','Segoe UI',sans-serif" font-size="12" font-weight="600">Key router</text>
+    <text x="269" y="114" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="8.5">category · filters</text>
+    <text x="269" y="130" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="6.5" letter-spacing="0.12em">9 KEY GROUPS</text>
+  </g>
+
+  <!-- pack, focal -->
+  <g>
+    <rect x="372" y="76" width="150" height="64" rx="6" fill="rgba(169,79,44,0.08)" stroke="#a94f2c" stroke-width="1.2"/>
+    <text x="447" y="98" text-anchor="middle" fill="#2b2621" font-family="'Segoe UI Variable Text','Segoe UI',sans-serif" font-size="12" font-weight="600">Sound pack</text>
+    <text x="447" y="114" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="8.5">cherry-mx-blue · 99</text>
+    <text x="447" y="130" text-anchor="middle" fill="#a94f2c" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="6.5" letter-spacing="0.12em">DEFAULT PACK</text>
+  </g>
+
+  <!-- mixer -->
+  <g>
+    <rect x="550" y="76" width="150" height="64" rx="6" fill="#fffbf4" stroke="#c9bda9" stroke-width="1"/>
+    <text x="625" y="98" text-anchor="middle" fill="#2b2621" font-family="'Segoe UI Variable Text','Segoe UI',sans-serif" font-size="12" font-weight="600">PortAudio mixer</text>
+    <text x="625" y="114" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="8.5">48 voices · pitch</text>
+    <text x="625" y="130" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="6.5" letter-spacing="0.12em">LOW LATENCY</text>
+  </g>
+
+  <!-- output -->
+  <g>
+    <rect x="728" y="76" width="150" height="64" rx="6" fill="#fffbf4" stroke="#c9bda9" stroke-width="1"/>
+    <text x="803" y="98" text-anchor="middle" fill="#2b2621" font-family="'Segoe UI Variable Text','Segoe UI',sans-serif" font-size="12" font-weight="600">Audio output</text>
+    <text x="803" y="114" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="8.5">WASAPI · PipeWire</text>
+    <text x="803" y="130" text-anchor="middle" fill="#6b6258" font-family="'Cascadia Mono','Cascadia Code',Consolas,monospace" font-size="6.5" letter-spacing="0.12em">ALSA FALLBACK</text>
+  </g>
+</svg>

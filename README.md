@@ -6,42 +6,103 @@
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
-Type anywhere — the browser, Word, Discord, a game, Notepad, your IDE — and hear
-a mechanical switch under your fingers. Release builds ship eleven switch packs
-— ten MIT-licensed and one CC0 — with Cherry MX Blue selected by default. Five
-local imports were **removed from the project** because their license is
-**Personal use only**; see [Sound packs and licensing](#sound-packs-and-licensing).
+MechKeys turns every keypress into the sound of the switch you chose — in the browser, Word, Discord, a game, or your IDE. Global capture, a low-latency PortAudio mixer, and eleven licensed packs. No account, no telemetry, no typed text.
 
-Repository: **[sumanthrmalagar/MechKeys](https://github.com/sumanthrmalagar/MechKeys)**
+**Download:** [GitHub Releases](https://github.com/sumanthrmalagar/MechKeys/releases) — Windows portable zip and installer, Linux tar.gz and .deb.
 
-The original project is a VS Code extension: it only reacts to text changes
-inside VS Code/Cursor editors. MechKeys uses **global keyboard capture** and a
-**low-latency PortAudio mixer**, so it works across the whole computer. No VS
-Code required. Windows uses WASAPI; Linux uses PipeWire/PulseAudio/ALSA.
+**Repository:** [sumanthrmalagar/MechKeys](https://github.com/sumanthrmalagar/MechKeys)
 
-```
-global key capture (Windows Raw Input worker, evdev on Linux)
-        -> key classifier -> sound pack (WAV samples)
-                                  |
-                                  v
-                       PortAudio mixer (sounddevice)
-                       |-- 48 concurrent voices
-                       |-- pack-level normalization
-                       `-- volume + pitch jitter
-```
+![MechKeys Settings, Sound tab, in the Paper preview theme](assets/screenshots/sound.png)
 
----
+*Screenshots show the Paper preview palette; the app follows the OS light/dark theme by default.*
 
-## Quick start
+**11 sound packs · 48 voices · 9 key groups · no telemetry**
 
-### Requirements
+## A settings window, not a control panel.
 
-- **Windows 10/11** or a modern **Linux** desktop (X11 or Wayland)
-- **Python 3.10+** (3.12 recommended)
-- A working audio output device (WASAPI on Windows, PipeWire/PulseAudio/ALSA on Linux)
-- On Linux: read access to `/dev/input/event*` (see [Linux](#linux))
+The window follows the OS light or dark theme, scales for high DPI, and keeps every control on one scrollable page. The pack manager keeps the license next to the sound.
 
-### From source
+| Pack manager | Categories |
+|:---:|:---:|
+| [![MechKeys Pack Manager](assets/screenshots/pack-manager.png)](assets/screenshots/pack-manager.png) | [![MechKeys Categories tab](assets/screenshots/categories.png)](assets/screenshots/categories.png) |
+
+<details>
+<summary>More screens: Sound pack, Automation, About</summary>
+
+**Sound pack**
+
+![MechKeys Sound pack tab](assets/screenshots/sound-pack.png)
+
+**Automation**
+
+![MechKeys Automation tab](assets/screenshots/automation.png)
+
+**About**
+
+![MechKeys About window](assets/screenshots/about.png)
+
+</details>
+
+## Capture. Shape. Play.
+
+| Capture | Shape | Play |
+| --- | --- | --- |
+| Global keyboard capture. A keyboard-only Raw Input worker on Windows; evdev on Linux. | The router applies your category, hold-repeat, and pitch choices, then selects a sample from the active pack. | Up to 48 voices through WASAPI, PipeWire, PulseAudio, or ALSA — with no editor in the middle. |
+
+The original project only reacted inside VS Code. MechKeys captures globally, so it works system-wide.
+
+![Signal path: keyboard, key router, sound pack, PortAudio mixer, audio output](assets/diagrams/signal-path.svg)
+
+<details>
+<summary>Detailed architecture</summary>
+
+![Architecture: Windows Raw Input and Linux evdev feed a key router, sound pack, PortAudio mixer, and audio output](assets/diagrams/vertical-architecture.svg)
+
+A key event is captured before the UI toolkit sees it. The router applies category, hold-repeat, and device filters; the pack supplies samples; the mixer renders up to 48 voices. Output is the system default or a selected device.
+
+</details>
+
+## Eleven packs. One default.
+
+Cherry MX Blue ships as the default. The library also covers Alps, Topre, Gateron, Kailh, IBM, NovelKeys, AULA, and GravaStar — ten MIT packs and one CC0, each with its license and source attached.
+
+![Samples per pack: GravaStar V75 208, Cherry MX Blue 99, Cherry MX Brown 99, Topre Purple Hybrid 99, AULA F75 Max 61, Alps SKCM Blue 13](assets/diagrams/pack-samples.svg)
+
+*Six of eleven packs shown. The five remaining packs ship with 12–13 samples. Sample count is not a ranking; it is a texture.*
+
+<details>
+<summary>Full pack list</summary>
+
+| Pack | Samples | License |
+| --- | ---: | --- |
+| GravaStar V75 | 208 | MIT |
+| Cherry MX Blue **default** | 99 | MIT |
+| Cherry MX Brown | 99 | MIT |
+| Topre Purple Hybrid | 99 | MIT |
+| AULA F75 Max | 61 | CC0-1.0 |
+| Alps SKCM Blue | 13 | MIT |
+| Gateron Ink Red | 12 | MIT |
+| Gateron Turquoise Tealios | 12 | MIT |
+| IBM Buckling Spring | 12 | MIT |
+| Kailh Box Navy | 12 | MIT |
+| NovelKeys Cream | 12 | MIT |
+
+</details>
+
+## What you get
+
+| Feature | Detail |
+| --- | --- |
+| **Global capture** | Keyboard-only Raw Input worker on Windows; evdev on Linux. Works in the browser, Word, Discord, a game, or an IDE. |
+| **Sound packs** | Eleven bundled packs, plus native, community V2/V1, and folder import. Cherry MX Blue is the default. |
+| **Mixer** | 48 concurrent voices, pitch and stereo variation, pack-level normalization, WASAPI / PipeWire / PulseAudio / ALSA. |
+| **Automation** | Per-app auto-mute, microphone mute, and opt-in mouse click sounds. |
+| **Privacy** | No account, no telemetry, no typed text. Process-name matching only. |
+| **Release** | Windows zip and installer, Linux tar.gz and .deb, SHA-256 checksums, self-signed certificate. |
+
+## Start in one minute
+
+Use a release build, or run the source with Python 3.10+. Windows 10/11 or a modern Linux desktop and a working audio output device are required.
 
 **Windows**
 
@@ -51,14 +112,7 @@ cd MechKeys
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Launch
 ```
 
-`install.ps1` creates `.venv`, installs `requirements.txt`, writes the shortcuts,
-runs the audio check and starts the app. On later runs, double-click
-**`start-mechkeys.vbs`** or use the Start Menu shortcut.
-
 **Linux**
-
-Install the system packages and grant input access first (see [Linux](#linux)),
-then:
 
 ```bash
 git clone https://github.com/sumanthrmalagar/MechKeys.git
@@ -68,54 +122,49 @@ python3 -m venv .venv
 .venv/bin/python main.py
 ```
 
-### Release downloads
+On Linux, grant read access to `/dev/input/event*` first:
 
-Windows binaries are **self-signed** with the project's code-signing
-certificate. A self-signed certificate is not trusted by Windows by default, so
-SmartScreen may still show an unknown-publisher warning, and antivirus software
-may flag the installer. Verify the SHA-256 checksum and the certificate
-thumbprint in `SIGNING_STATUS.txt`; the public certificate is attached to the
-release as `MechKeys-code-signing.cer`. Install that certificate only if you
-trust the publisher.
+```bash
+sudo usermod -aG input "$USER"
+# log out and back in (or run: newgrp input)
+```
 
-GitHub Actions builds release assets. A version tag creates a **draft** release
-containing Windows and Linux packages, `SHA256SUMS-<version>.txt`, and a signing
-status note; a maintainer reviews and publishes it manually.
+The full install, autostart, and packaging notes are under [Install / autostart](#install--autostart) and [Linux](#linux).
 
-### Tray controls
+## Trust is part of the download
 
-| What | How |
-|---|---|
-| Start silently | Double-click **`start-mechkeys.vbs`** |
-| Start from a terminal | **`mechkeys.cmd`** (or `.venv\Scripts\pythonw.exe main.py`) |
-| Mute / unmute | **Ctrl + Alt + F9**, or click the tray icon |
-| Change volume | Tray icon → **Volume** → a configured step, **Custom: N%**, or **Increase/Decrease** |
-| Toggle key-up sounds | Tray icon → **Key-up sounds** |
-| Mouse click sounds | Tray icon → **Mouse click sounds** (opt-in) |
-| Per-app auto-mute | Tray icon → **Auto-mute in selected apps** (configure names in Settings) |
-| Profiles | Tray icon → **Profiles** → a saved profile, **Save current as...**, or **Next profile** |
-| Pause temporarily | Tray icon → **Pause** → 15/30/60/120 minutes, **Until restart**, or **Resume now** |
-| Settings window | Tray icon → **Settings...** (volume, categories, pack, device, hotkeys, schedule, startup) |
-| Manage sound packs | Tray icon → **Manage sound packs...** (search, preview, import, edit, remove) |
-| Change sound pack | Tray icon → **Sound pack** → Favorites / Recent / brand → pack |
-| Random or favorite pack | Tray icon → **Sound pack** → **Random pack** / **Favorite current pack** |
-| Preview a pack | Tray icon → **Sound pack** → **Preview current pack** |
-| Pack creator / license / source | Tray icon → **Sound pack** → **Pack details...** |
-| Import a pack | Tray icon → **Sound pack** → **Import pack (.zip)...** or **Import pack (folder)...** |
-| Open the packs folder | Tray icon → **Sound pack** → **Open packs folder** |
-| Exit | Tray icon → **Exit** |
-| Open raw config | Tray icon → **Open config file** |
-| Check for updates | Tray icon → **Check for updates...** (opens GitHub Releases) |
-| Check audio | `mechkeys.cmd --doctor` |
-| Play a test sound | `mechkeys.cmd --test-sound --volume 0.3` |
+**Self-signed, disclosed.** Windows artifacts are Authenticode signed with the project certificate. The release includes `MechKeys-code-signing.cer` and `SIGNING_STATUS.txt`; verify the SHA-256 checksum and the certificate thumbprint before running. SmartScreen may still warn. The certificate is not trusted by default.
 
-The app lives in the notification area (the tray). There is no taskbar window
-and no console window when launched with `pythonw.exe` / the VBS launcher.
+**No telemetry.** No account, no usage reporting, no typed characters. Per-app auto-mute reads the foreground process name only.
 
-Starting it twice forwards the request to the running instance and opens its
-settings window instead of launching a second tray icon. Commands such as
-`mechkeys.cmd --toggle` or `--set-volume` are forwarded over the same local
-channel.
+**MIT, including the source.** The app is MIT licensed; bundled packs are ten MIT and one CC0, with attribution and license evidence next to each pack.
+
+### Verification
+
+![Release path: version tag, validate, package, checksums, draft release](assets/diagrams/release-flow.svg)
+
+A `v*` tag starts a draft-only release. The workflow refuses a tag that does not match `mechkeys/__init__.py`, builds both platforms, verifies every SHA-256 manifest, signs the Windows artifacts, and leaves the publish decision to a maintainer.
+
+Download `SHA256SUMS-<version>.txt` and `SIGNING_STATUS.txt` from the release and compare them before running. See [SECURITY.md](SECURITY.md) for the full policy and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled software and pack notices.
+
+## Privacy
+
+No account. No telemetry. No typed text. Per-app auto-mute matches process names only; window titles are never read. Microphone mute restores your own mute state when the call ends. Read [Limitations and privacy](#limitations-and-privacy) for the details.
+
+## Full documentation
+
+- [Install / autostart](#install--autostart)
+- [Linux](#linux)
+- [Tray controls](#tray-controls)
+- [Configuration](#configuration)
+- [Sound packs](#sound-packs)
+- [CLI](#cli)
+- [Troubleshooting](#troubleshooting)
+- [Limitations and privacy](#limitations-and-privacy)
+- [Development](#development)
+- [Credits](#credits)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
@@ -214,6 +263,43 @@ The tray icon needs a desktop with AppIndicator/GTK support. On GNOME, install
 an AppIndicator extension if tray icons are hidden. Flatpak/Snap sandboxes may
 block `/dev/input`; the `.deb`, AppImage, or a source install is recommended
 for system-wide capture.
+
+---
+
+## Tray controls
+
+| What | How |
+|---|---|
+| Start silently | Double-click **`start-mechkeys.vbs`** |
+| Start from a terminal | **`mechkeys.cmd`** (or `.venv\Scripts\pythonw.exe main.py`) |
+| Mute / unmute | **Ctrl + Alt + F9**, or click the tray icon |
+| Change volume | Tray icon → **Volume** → a configured step, **Custom: N%**, or **Increase/Decrease** |
+| Toggle key-up sounds | Tray icon → **Key-up sounds** |
+| Mouse click sounds | Tray icon → **Mouse click sounds** (opt-in) |
+| Per-app auto-mute | Tray icon → **Auto-mute in selected apps** (configure names in Settings) |
+| Profiles | Tray icon → **Profiles** → a saved profile, **Save current as...**, or **Next profile** |
+| Pause temporarily | Tray icon → **Pause** → 15/30/60/120 minutes, **Until restart**, or **Resume now** |
+| Settings window | Tray icon → **Settings...** (volume, categories, pack, device, hotkeys, schedule, startup) |
+| Manage sound packs | Tray icon → **Manage sound packs...** (search, preview, import, edit, remove) |
+| Change sound pack | Tray icon → **Sound pack** → Favorites / Recent / brand → pack |
+| Random or favorite pack | Tray icon → **Sound pack** → **Random pack** / **Favorite current pack** |
+| Preview a pack | Tray icon → **Sound pack** → **Preview current pack** |
+| Pack creator / license / source | Tray icon → **Sound pack** → **Pack details...** |
+| Import a pack | Tray icon → **Sound pack** → **Import pack (.zip)...** or **Import pack (folder)...** |
+| Open the packs folder | Tray icon → **Sound pack** → **Open packs folder** |
+| Exit | Tray icon → **Exit** |
+| Open raw config | Tray icon → **Open config file** |
+| Check for updates | Tray icon → **Check for updates...** (opens GitHub Releases) |
+| Check audio | `mechkeys.cmd --doctor` |
+| Play a test sound | `mechkeys.cmd --test-sound --volume 0.3` |
+
+The app lives in the notification area (the tray). There is no taskbar window
+and no console window when launched with `pythonw.exe` / the VBS launcher.
+
+Starting it twice forwards the request to the running instance and opens its
+settings window instead of launching a second tray icon. Commands such as
+`mechkeys.cmd --toggle` or `--set-volume` are forwarded over the same local
+channel.
 
 ---
 
