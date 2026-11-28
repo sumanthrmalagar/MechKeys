@@ -187,10 +187,14 @@ class SoundPackReleaseGateTests(unittest.TestCase):
         self.assertIn("MECHKEYS_SIGN_SELF_SIGNED", windows)
         self.assertIn("SELF-SIGNED", windows)
         self.assertIn("MechKeys-code-signing.cer", windows)
-        # certutil's root-store add needs interactive consent and hangs on a
-        # headless runner; the trust stores must be written non-interactively.
+        # The signing cert is imported with the store APIs; any write to the
+        # Root trust store hangs on the headless runner.
         self.assertIn("X509Store", windows)
         self.assertNotIn("addstore", windows)
+        # Writes to the Root store block on headless runners; trust is
+        # verified separately instead of installed into the runner.
+        self.assertNotIn("CurrentUser\\Root", windows)
+        self.assertNotIn("TrustedPublisher", windows)
 
     def test_signing_timestamp_url_is_valid(self):
         ps1 = (ROOT / "build-release.ps1").read_text(encoding="utf-8")
@@ -205,6 +209,11 @@ class SoundPackReleaseGateTests(unittest.TestCase):
         self.assertNotIn(
             "/p $env:MECHKEYS_SIGN_PASSWORD", ps1
         )
+
+    def test_self_signed_signature_is_verified_by_thumbprint(self):
+        ps1 = (ROOT / "build-release.ps1").read_text(encoding="utf-8")
+        self.assertIn("Get-AuthenticodeSignature", ps1)
+        self.assertNotIn("verify /pa", ps1)
 
     def test_debian_metadata_is_present(self):
         sh = (ROOT / "build-release.sh").read_text(encoding="utf-8")

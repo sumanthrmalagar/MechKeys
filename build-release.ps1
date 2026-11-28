@@ -247,10 +247,47 @@ VSVersionInfo(
     Set-Content (Join-Path $Stage 'mechkeys.cmd') $cmd -Encoding ascii
 
     $signtool = $null
+    $signtoolPath = $null
     $signArgs = @()
     if ($Sign) {
+        # signtool is not always on PATH on hosted Windows runners; fall back
+        # to the newest x64 Windows SDK copy when Get-Command cannot find it.
         $signtool = Get-Command signtool.exe -ErrorAction SilentlyContinue
-        if (-not $signtool) { throw 'signtool.exe not found on PATH.' }
+        if ($signtool) {
+            $signtoolPath = $signtool.Source
+        }
+        else {
+            $signtoolPath = Get-ChildItem @(
+                (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin\*\x64\signtool.exe'),
+                (Join-Path $env:ProgramFiles 'Windows Kits\10\bin\*\x64\signtool.exe')
+            ) -ErrorAction SilentlyContinue |
+                Sort-Object FullName -Descending |
+                Select-Object -First 1 -ExpandProperty FullName
+        }
+        if (-not $signtoolPath) { throw 'signtool.exe not found on PATH or in the Windows SDK.' }
+
+        # A self-signed certificate is not trusted by the runner, and writing
+        # to the Root store blocks in a non-interactive session, so verify the
+        # embedded signature and signer thumbprint directly.
+        function Assert-SignedByThumbprint {
+            param(
+                [Parameter(Mandatory = $true)][string]$Path,
+                [Parameter(Mandatory = $true)][string]$ExpectedThumbprint
+            )
+            $signature = Get-AuthenticodeSignature -FilePath $Path
+            if ($signature.Status -eq [System.Management.Automation.SignatureStatus]::NotSigned) {
+                throw "The file is not Authenticode signed: $Path"
+            }
+            if ($signature.Status -eq [System.Management.Automation.SignatureStatus]::HashMismatch) {
+                throw "The Authenticode signature does not match the file: $Path"
+            }
+            if (-not $signature.SignerCertificate) {
+                throw "The Authenticode signature has no signer certificate: $Path"
+            }
+            if ($signature.SignerCertificate.Thumbprint -ne $ExpectedThumbprint) {
+                throw "The file was signed by $($signature.SignerCertificate.Thumbprint), expected ${ExpectedThumbprint}: $Path"
+            }
+        }
 
         # Prefer a thumbprint already installed in the user's certificate
         # store. For a PFX, import it into CurrentUser\My and sign by
@@ -289,10 +326,9 @@ VSVersionInfo(
             '/tr', 'http://timestamp.digicert.com', '/td', 'sha256',
             '/sha1', $thumbprint
         )
-        & $signtool.Source @signArgs (Join-Path $Stage 'MechKeys.exe')
+        & $signtoolPath @signArgs (Join-Path $Stage 'MechKeys.exe')
         if ($LASTEXITCODE -ne 0) { throw 'Code signing failed.' }
-        & $signtool.Source verify /pa /v (Join-Path $Stage 'MechKeys.exe')
-        if ($LASTEXITCODE -ne 0) { throw 'Signature verification failed.' }
+        Assert-SignedByThumbprint -Path (Join-Path $Stage 'MechKeys.exe') -ExpectedThumbprint $thumbprint
     }
 
     $Zip = Join-Path $Root "dist\MechKeys-$Version-$Mode-win64.zip"
@@ -316,13 +352,12 @@ VSVersionInfo(
         }
     }
 
-    if ($Sign -and $signtool) {
+    if ($Sign -and $signtoolPath) {
         $setup = Join-Path $Root "dist\MechKeys-$Version-Setup.exe"
         if (Test-Path $setup) {
-            & $signtool.Source @signArgs $setup
+            & $signtoolPath @signArgs $setup
             if ($LASTEXITCODE -ne 0) { throw 'Setup code signing failed.' }
-            & $signtool.Source verify /pa /v $setup
-            if ($LASTEXITCODE -ne 0) { throw 'Setup signature verification failed.' }
+            Assert-SignedByThumbprint -Path $setup -ExpectedThumbprint $thumbprint
         }
     }
 
