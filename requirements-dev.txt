@@ -1,0 +1,6 @@
+-r requirements.txt
+pyinstaller>=6.11
+ruff>=0.9
+mypy>=1.13
+coverage>=7.6
+pip-audit>=2.7

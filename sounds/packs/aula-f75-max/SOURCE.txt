@@ -1,0 +1,9 @@
+Pack: AULA F75 Max
+Author: SL4RZX (samuel quiceno)
+License: CC0-1.0
+Format: Mechvibes V2
+Original folder: Aula F75 Max
+Original source: https://mechvibes.com/sound-packs/aula-f75-max-leobog-reaper-switch-2
+Original archive SHA-256: 28D1FD1AE54639D9A59B97A33A2E93EA028725A1694BD7EBDCF251CF9F997FF4
+Source SHA-256: 89d649171de69a4812d16ee4e72c0c9f0e47a52806387e84c1facf79503faff6
+Conversion evidence: 61/61 definitions and 61/61 WAVs byte-identical to a fresh conversion of the upstream ZIP (2026-11-25)

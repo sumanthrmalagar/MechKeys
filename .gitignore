@@ -1,0 +1,311 @@
+# =============================================================================
+# MechKeys .gitignore
+# Keep only what is required to build, run, test and ship the project.
+# Everything else (docs, secrets, AI tooling, caches, artifacts) stays local.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Markdown / documentation
+# Ignore every Markdown file by default (AI notes, plans, scratch docs, etc.).
+# Only GitHub-facing and legally required notices are kept.
+# -----------------------------------------------------------------------------
+*.md
+!README.md
+!SECURITY.md
+!PACK_SCHEMA.md
+!ATTRIBUTION.md
+!THIRD_PARTY_NOTICES.md
+!LICENSE.md
+!AUDIO_LICENSE_AUDIT.md
+!PRIVACY_AUDIT.md
+!sounds/UNVERIFIED_PACKS.md
+
+# Internal release, security and QA documents. These stay local and are never
+# published in the public repository or release artifacts.
+/PUBLIC_LAUNCH_AUDIT.md
+/HISTORY_CLEANUP_PLAN.md
+/RELEASE_VERIFICATION.md
+/MANUAL_TEST_CHECKLIST.md
+/RELEASE_READINESS_REPORT.md
+/SECURITY_AUDIT.md
+/HISTORY.md
+/BugHunt*.md
+/PerformanceAudit*.md
+
+# Local audit reports and working documentation.
+/docs/
+
+# -----------------------------------------------------------------------------
+# Plain-text files
+# Ignore all .txt files; already tracked manifests and notices stay in Git.
+# -----------------------------------------------------------------------------
+*.txt
+!requirements.txt
+!requirements-dev.txt
+!installer/SOUND_NOTICE.txt
+!sounds/RELEASE_PACKS.txt
+!sounds/packs/*/LICENSE.txt
+!sounds/packs/*/SOURCE.txt
+
+# -----------------------------------------------------------------------------
+# Secrets and local configuration
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.template
+.envrc
+.secrets/
+secrets/
+secret/
+*.secret
+*.secrets
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+.netrc
+.npmrc
+.pypirc
+.git-credentials
+credentials.json
+secrets.json
+tokens.json
+auth.json
+*.token
+service-account*.json
+/config.json
+/config.json.lock
+/config.local.json
+/config.user.json
+/config.prod.json
+/portable.txt
+/data/
+
+# -----------------------------------------------------------------------------
+# AI tools, agents, skills, prompts and MCP configs
+# -----------------------------------------------------------------------------
+# OpenCode
+.opencode/
+.opencode.json
+.opencode.jsonc
+.opencodeignore
+opencode.json
+opencode.jsonc
+opencode.md
+OPENCODE.md
+
+# Generic agent/skill files
+AGENT.md
+AGENTS.md
+AGENTS.local.md
+SKILL.md
+SKILLS.md
+*.skill
+*.skill.md
+*.skills
+.agent/
+.agents/
+.skill/
+.skills/
+agent/
+agents/
+skill/
+skills/
+prompts/
+prompt/
+skills.json
+.skills.json
+skills-lock.json
+.skill-lock.json
+
+# Claude / Anthropic
+.claude/
+.claude.json
+CLAUDE.md
+CLAUDE.local.md
+.anthropic/
+
+# Cursor
+.cursor/
+.cursorrules
+.cursorignore
+.cursorindexingignore
+
+# Windsurf / Codeium
+.windsurf/
+.windsurfrules
+.codeium/
+
+# Cline / Roo
+.clinerules
+.cline/
+.roo/
+.roorules
+.roomodes
+
+# Continue
+.continue/
+.continuerules
+
+# Aider
+.aider*
+.aiderignore
+
+# Gemini / Codex / OpenAI
+.gemini/
+GEMINI.md
+.codex/
+.codex.md
+.openai/
+.copilot/
+.copilotignore
+.github/copilot-instructions.md
+.github/instructions/
+.github/agents/
+.github/prompts/
+.github/chatmodes/
+
+# AI tool configuration JSON
+claude.json
+gemini.json
+.gemini.json
+codex.json
+.codex.json
+copilot.json
+.copilot.json
+.continue.json
+.cursor.json
+.windsurf.json
+.ai.json
+.llm.json
+
+# Other AI assistants / editors
+.tabnine/
+.tabnineignore
+.sourcegraph/
+.kiro/
+.amazonq/
+.specstory/
+.llm/
+.llmignore
+.ai/
+.aiignore
+.prompt/
+.prompts/
+.devin/
+.openhands/
+.crush/
+.goose/
+.qodo/
+.codegpt/
+.bito/
+.supermaven/
+.blackbox/
+.pieces/
+.sourcery/
+.augment/
+.zeta/
+.ollama/
+.lmstudio/
+.jan/
+.local-ai/
+.chatgpt/
+.gpt/
+.zed/
+
+# Prompts and LLM context dumps
+*.prompt
+llms.txt
+llms-full.txt
+
+# MCP
+.mcp.json
+.mcp.jsonc
+mcp.json
+mcp.jsonc
+*.mcp.json
+*.mcp.jsonc
+.mcp/
+.mcp-servers/
+mcp/
+mcps/
+mcp-servers/
+.modelcontextprotocol/
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+.venv/
+.venv-linux/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.eggs/
+*.egg-info/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# -----------------------------------------------------------------------------
+# Unverified third-party audio (kept locally for the owner, never distributed)
+# -----------------------------------------------------------------------------
+sounds/packs-unverified/
+
+# -----------------------------------------------------------------------------
+# Build, packaging and release artifacts
+# -----------------------------------------------------------------------------
+build/
+dist/
+*.spec
+installer/Output/
+installer/output/
+*.exe
+*.msi
+*.msix
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.AppImage
+*.snap
+*.flatpak
+*.zip
+*.tar.gz
+*.7z
+
+# -----------------------------------------------------------------------------
+# Logs, temp files, OS and editor junk
+# -----------------------------------------------------------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.directory
+.idea/
+.vscode/
+*.code-workspace
+.history/
+
+previews

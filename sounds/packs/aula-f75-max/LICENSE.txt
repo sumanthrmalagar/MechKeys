@@ -1,0 +1,14 @@
+CC0 1.0 Universal (Public Domain Dedication)
+
+Pack: AULA F75 Max
+Author: SL4RZX (samuel quiceno)
+Source: https://mechvibes.com/sound-packs/aula-f75-max-leobog-reaper-switch-2
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+To the extent possible under law, the author has waived all copyright and
+related or neighboring rights to this sound pack under CC0 1.0. Attribution is
+not required. MechKeys credits the author voluntarily.
+
+MechKeys did not record this pack. The local WAV files are a byte-identical
+conversion of the upstream Mechvibes ZIP (61/61 definitions and WAVs matched
+on 2026-11-25).

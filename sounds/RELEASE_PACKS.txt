@@ -1,0 +1,18 @@
+# Bundled sound packs approved for public release artifacts.
+#
+# Only these packs may be copied into a Windows or Linux release artifact.
+# Adding an ID requires the audio licensing audit in AUDIO_LICENSE_AUDIT.md to
+# be updated with source, license, attribution and evidence first.
+#
+# The application's default pack MUST be on this list.
+alps-skcm-blue
+aula-f75-max
+cherry-mx-blue
+cherry-mx-brown
+gateron-ink-red
+gateron-turquoise-tealios
+gravastar-v75
+ibm-buckling-spring
+kailh-box-navy
+novelkeys-cream
+topre-purple-hybrid

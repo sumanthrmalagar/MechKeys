@@ -1,0 +1,1058 @@
+{
+  "schema": 1,
+  "id": "gravastar-v75",
+  "name": "GravaStar V75",
+  "brand": "GravaStar",
+  "switch": "",
+  "type": "",
+  "description": "GravaStar V75, pack by Chris Brodie, recording by Ploszy. Converted from the exact Mechvibes V2 pack.",
+  "author": "Chris Brodie",
+  "license": "MIT",
+  "license_url": "https://opensource.org/license/mit",
+  "source": "https://mechvibes.com/sound-packs/gravastar-v75-ploszy-asmr-rip",
+  "version": "1",
+  "normalize": "pack",
+  "gain": 1.0,
+  "pitch_variation": 0.0,
+  "sounds": {
+    "AltLeft": {
+      "down": [
+        "audio/AltLeft.wav"
+      ],
+      "up": [
+        "audio/AltLeft-up.wav"
+      ]
+    },
+    "AltRight": {
+      "down": [
+        "audio/AltRight.wav"
+      ],
+      "up": [
+        "audio/AltRight-up.wav"
+      ]
+    },
+    "ArrowDown": {
+      "down": [
+        "audio/ArrowDown.wav"
+      ],
+      "up": [
+        "audio/ArrowDown-up.wav"
+      ]
+    },
+    "ArrowLeft": {
+      "down": [
+        "audio/ArrowLeft.wav"
+      ],
+      "up": [
+        "audio/ArrowLeft-up.wav"
+      ]
+    },
+    "ArrowRight": {
+      "down": [
+        "audio/ArrowRight.wav"
+      ],
+      "up": [
+        "audio/ArrowRight-up.wav"
+      ]
+    },
+    "ArrowUp": {
+      "down": [
+        "audio/ArrowUp.wav"
+      ],
+      "up": [
+        "audio/ArrowUp-up.wav"
+      ]
+    },
+    "Backquote": {
+      "down": [
+        "audio/Backquote.wav"
+      ],
+      "up": [
+        "audio/Backquote-up.wav"
+      ]
+    },
+    "Backslash": {
+      "down": [
+        "audio/Backslash.wav"
+      ],
+      "up": [
+        "audio/Backslash-up.wav"
+      ]
+    },
+    "Backspace": {
+      "down": [
+        "audio/Backspace.wav"
+      ],
+      "up": [
+        "audio/Backspace-up.wav"
+      ]
+    },
+    "BracketLeft": {
+      "down": [
+        "audio/BracketLeft.wav"
+      ],
+      "up": [
+        "audio/BracketLeft-up.wav"
+      ]
+    },
+    "BracketRight": {
+      "down": [
+        "audio/BracketRight.wav"
+      ],
+      "up": [
+        "audio/BracketRight-up.wav"
+      ]
+    },
+    "CapsLock": {
+      "down": [
+        "audio/CapsLock.wav"
+      ],
+      "up": [
+        "audio/CapsLock-up.wav"
+      ]
+    },
+    "Comma": {
+      "down": [
+        "audio/Comma.wav"
+      ],
+      "up": [
+        "audio/Comma-up.wav"
+      ]
+    },
+    "ContextMenu": {
+      "down": [
+        "audio/ContextMenu.wav"
+      ],
+      "up": [
+        "audio/ContextMenu-up.wav"
+      ]
+    },
+    "ControlLeft": {
+      "down": [
+        "audio/ControlLeft.wav"
+      ],
+      "up": [
+        "audio/ControlLeft-up.wav"
+      ]
+    },
+    "ControlRight": {
+      "down": [
+        "audio/ControlRight.wav"
+      ],
+      "up": [
+        "audio/ControlRight-up.wav"
+      ]
+    },
+    "Delete": {
+      "down": [
+        "audio/Delete.wav"
+      ],
+      "up": [
+        "audio/Delete-up.wav"
+      ]
+    },
+    "Digit0": {
+      "down": [
+        "audio/Digit0.wav"
+      ],
+      "up": [
+        "audio/Digit0-up.wav"
+      ]
+    },
+    "Digit1": {
+      "down": [
+        "audio/Digit1.wav"
+      ],
+      "up": [
+        "audio/Digit1-up.wav"
+      ]
+    },
+    "Digit2": {
+      "down": [
+        "audio/Digit2.wav"
+      ],
+      "up": [
+        "audio/Digit2-up.wav"
+      ]
+    },
+    "Digit3": {
+      "down": [
+        "audio/Digit3.wav"
+      ],
+      "up": [
+        "audio/Digit3-up.wav"
+      ]
+    },
+    "Digit4": {
+      "down": [
+        "audio/Digit4.wav"
+      ],
+      "up": [
+        "audio/Digit4-up.wav"
+      ]
+    },
+    "Digit5": {
+      "down": [
+        "audio/Digit5.wav"
+      ],
+      "up": [
+        "audio/Digit5-up.wav"
+      ]
+    },
+    "Digit6": {
+      "down": [
+        "audio/Digit6.wav"
+      ],
+      "up": [
+        "audio/Digit6-up.wav"
+      ]
+    },
+    "Digit7": {
+      "down": [
+        "audio/Digit7.wav"
+      ],
+      "up": [
+        "audio/Digit7-up.wav"
+      ]
+    },
+    "Digit8": {
+      "down": [
+        "audio/Digit8.wav"
+      ],
+      "up": [
+        "audio/Digit8-up.wav"
+      ]
+    },
+    "Digit9": {
+      "down": [
+        "audio/Digit9.wav"
+      ],
+      "up": [
+        "audio/Digit9-up.wav"
+      ]
+    },
+    "End": {
+      "down": [
+        "audio/End.wav"
+      ],
+      "up": [
+        "audio/End-up.wav"
+      ]
+    },
+    "Enter": {
+      "down": [
+        "audio/Enter.wav"
+      ],
+      "up": [
+        "audio/Enter-up.wav"
+      ]
+    },
+    "Equal": {
+      "down": [
+        "audio/Equal.wav"
+      ],
+      "up": [
+        "audio/Equal-up.wav"
+      ]
+    },
+    "Escape": {
+      "down": [
+        "audio/Escape.wav"
+      ],
+      "up": [
+        "audio/Escape-up.wav"
+      ]
+    },
+    "F1": {
+      "down": [
+        "audio/F1.wav"
+      ],
+      "up": [
+        "audio/F1-up.wav"
+      ]
+    },
+    "F10": {
+      "down": [
+        "audio/F10.wav"
+      ],
+      "up": [
+        "audio/F10-up.wav"
+      ]
+    },
+    "F11": {
+      "down": [
+        "audio/F11.wav"
+      ],
+      "up": [
+        "audio/F11-up.wav"
+      ]
+    },
+    "F12": {
+      "down": [
+        "audio/F12.wav"
+      ],
+      "up": [
+        "audio/F12-up.wav"
+      ]
+    },
+    "F2": {
+      "down": [
+        "audio/F2.wav"
+      ],
+      "up": [
+        "audio/F2-up.wav"
+      ]
+    },
+    "F3": {
+      "down": [
+        "audio/F3.wav"
+      ],
+      "up": [
+        "audio/F3-up.wav"
+      ]
+    },
+    "F4": {
+      "down": [
+        "audio/F4.wav"
+      ],
+      "up": [
+        "audio/F4-up.wav"
+      ]
+    },
+    "F5": {
+      "down": [
+        "audio/F5.wav"
+      ],
+      "up": [
+        "audio/F5-up.wav"
+      ]
+    },
+    "F6": {
+      "down": [
+        "audio/F6.wav"
+      ],
+      "up": [
+        "audio/F6-up.wav"
+      ]
+    },
+    "F7": {
+      "down": [
+        "audio/F7.wav"
+      ],
+      "up": [
+        "audio/F7-up.wav"
+      ]
+    },
+    "F8": {
+      "down": [
+        "audio/F8.wav"
+      ],
+      "up": [
+        "audio/F8-up.wav"
+      ]
+    },
+    "F9": {
+      "down": [
+        "audio/F9.wav"
+      ],
+      "up": [
+        "audio/F9-up.wav"
+      ]
+    },
+    "Home": {
+      "down": [
+        "audio/Home.wav"
+      ],
+      "up": [
+        "audio/Home-up.wav"
+      ]
+    },
+    "Insert": {
+      "down": [
+        "audio/Insert.wav"
+      ],
+      "up": [
+        "audio/Insert-up.wav"
+      ]
+    },
+    "KeyA": {
+      "down": [
+        "audio/KeyA.wav"
+      ],
+      "up": [
+        "audio/KeyA-up.wav"
+      ]
+    },
+    "KeyB": {
+      "down": [
+        "audio/KeyB.wav"
+      ],
+      "up": [
+        "audio/KeyB-up.wav"
+      ]
+    },
+    "KeyC": {
+      "down": [
+        "audio/KeyC.wav"
+      ],
+      "up": [
+        "audio/KeyC-up.wav"
+      ]
+    },
+    "KeyD": {
+      "down": [
+        "audio/KeyD.wav"
+      ],
+      "up": [
+        "audio/KeyD-up.wav"
+      ]
+    },
+    "KeyE": {
+      "down": [
+        "audio/KeyE.wav"
+      ],
+      "up": [
+        "audio/KeyE-up.wav"
+      ]
+    },
+    "KeyF": {
+      "down": [
+        "audio/KeyF.wav"
+      ],
+      "up": [
+        "audio/KeyF-up.wav"
+      ]
+    },
+    "KeyG": {
+      "down": [
+        "audio/KeyG.wav"
+      ],
+      "up": [
+        "audio/KeyG-up.wav"
+      ]
+    },
+    "KeyH": {
+      "down": [
+        "audio/KeyH.wav"
+      ],
+      "up": [
+        "audio/KeyH-up.wav"
+      ]
+    },
+    "KeyI": {
+      "down": [
+        "audio/KeyI.wav"
+      ],
+      "up": [
+        "audio/KeyI-up.wav"
+      ]
+    },
+    "KeyJ": {
+      "down": [
+        "audio/KeyJ.wav"
+      ],
+      "up": [
+        "audio/KeyJ-up.wav"
+      ]
+    },
+    "KeyK": {
+      "down": [
+        "audio/KeyK.wav"
+      ],
+      "up": [
+        "audio/KeyK-up.wav"
+      ]
+    },
+    "KeyL": {
+      "down": [
+        "audio/KeyL.wav"
+      ],
+      "up": [
+        "audio/KeyL-up.wav"
+      ]
+    },
+    "KeyM": {
+      "down": [
+        "audio/KeyM.wav"
+      ],
+      "up": [
+        "audio/KeyM-up.wav"
+      ]
+    },
+    "KeyN": {
+      "down": [
+        "audio/KeyN.wav"
+      ],
+      "up": [
+        "audio/KeyN-up.wav"
+      ]
+    },
+    "KeyO": {
+      "down": [
+        "audio/KeyO.wav"
+      ],
+      "up": [
+        "audio/KeyO-up.wav"
+      ]
+    },
+    "KeyP": {
+      "down": [
+        "audio/KeyP.wav"
+      ],
+      "up": [
+        "audio/KeyP-up.wav"
+      ]
+    },
+    "KeyQ": {
+      "down": [
+        "audio/KeyQ.wav"
+      ],
+      "up": [
+        "audio/KeyQ-up.wav"
+      ]
+    },
+    "KeyR": {
+      "down": [
+        "audio/KeyR.wav"
+      ],
+      "up": [
+        "audio/KeyR-up.wav"
+      ]
+    },
+    "KeyS": {
+      "down": [
+        "audio/KeyS.wav"
+      ],
+      "up": [
+        "audio/KeyS-up.wav"
+      ]
+    },
+    "KeyT": {
+      "down": [
+        "audio/KeyT.wav"
+      ],
+      "up": [
+        "audio/KeyT-up.wav"
+      ]
+    },
+    "KeyU": {
+      "down": [
+        "audio/KeyU.wav"
+      ],
+      "up": [
+        "audio/KeyU-up.wav"
+      ]
+    },
+    "KeyV": {
+      "down": [
+        "audio/KeyV.wav"
+      ],
+      "up": [
+        "audio/KeyV-up.wav"
+      ]
+    },
+    "KeyW": {
+      "down": [
+        "audio/KeyW.wav"
+      ],
+      "up": [
+        "audio/KeyW-up.wav"
+      ]
+    },
+    "KeyX": {
+      "down": [
+        "audio/KeyX.wav"
+      ],
+      "up": [
+        "audio/KeyX-up.wav"
+      ]
+    },
+    "KeyY": {
+      "down": [
+        "audio/KeyY.wav"
+      ],
+      "up": [
+        "audio/KeyY-up.wav"
+      ]
+    },
+    "KeyZ": {
+      "down": [
+        "audio/KeyZ.wav"
+      ],
+      "up": [
+        "audio/KeyZ-up.wav"
+      ]
+    },
+    "MetaLeft": {
+      "down": [
+        "audio/MetaLeft.wav"
+      ],
+      "up": [
+        "audio/MetaLeft-up.wav"
+      ]
+    },
+    "MetaRight": {
+      "down": [
+        "audio/MetaRight.wav"
+      ],
+      "up": [
+        "audio/MetaRight-up.wav"
+      ]
+    },
+    "Minus": {
+      "down": [
+        "audio/Minus.wav"
+      ],
+      "up": [
+        "audio/Minus-up.wav"
+      ]
+    },
+    "NumLock": {
+      "down": [
+        "audio/NumLock.wav"
+      ],
+      "up": [
+        "audio/NumLock-up.wav"
+      ]
+    },
+    "Numpad0": {
+      "down": [
+        "audio/Numpad0.wav"
+      ],
+      "up": [
+        "audio/Numpad0-up.wav"
+      ]
+    },
+    "Numpad1": {
+      "down": [
+        "audio/Numpad1.wav"
+      ],
+      "up": [
+        "audio/Numpad1-up.wav"
+      ]
+    },
+    "Numpad2": {
+      "down": [
+        "audio/Numpad2.wav"
+      ],
+      "up": [
+        "audio/Numpad2-up.wav"
+      ]
+    },
+    "Numpad3": {
+      "down": [
+        "audio/Numpad3.wav"
+      ],
+      "up": [
+        "audio/Numpad3-up.wav"
+      ]
+    },
+    "Numpad4": {
+      "down": [
+        "audio/Numpad4.wav"
+      ],
+      "up": [
+        "audio/Numpad4-up.wav"
+      ]
+    },
+    "Numpad5": {
+      "down": [
+        "audio/Numpad5.wav"
+      ],
+      "up": [
+        "audio/Numpad5-up.wav"
+      ]
+    },
+    "Numpad6": {
+      "down": [
+        "audio/Numpad6.wav"
+      ],
+      "up": [
+        "audio/Numpad6-up.wav"
+      ]
+    },
+    "Numpad7": {
+      "down": [
+        "audio/Numpad7.wav"
+      ],
+      "up": [
+        "audio/Numpad7-up.wav"
+      ]
+    },
+    "Numpad8": {
+      "down": [
+        "audio/Numpad8.wav"
+      ],
+      "up": [
+        "audio/Numpad8-up.wav"
+      ]
+    },
+    "Numpad9": {
+      "down": [
+        "audio/Numpad9.wav"
+      ],
+      "up": [
+        "audio/Numpad9-up.wav"
+      ]
+    },
+    "NumpadAdd": {
+      "down": [
+        "audio/NumpadAdd.wav"
+      ],
+      "up": [
+        "audio/NumpadAdd-up.wav"
+      ]
+    },
+    "NumpadDecimal": {
+      "down": [
+        "audio/NumpadDecimal.wav"
+      ],
+      "up": [
+        "audio/NumpadDecimal-up.wav"
+      ]
+    },
+    "NumpadDivide": {
+      "down": [
+        "audio/NumpadDivide.wav"
+      ],
+      "up": [
+        "audio/NumpadDivide-up.wav"
+      ]
+    },
+    "NumpadEnter": {
+      "down": [
+        "audio/NumpadEnter.wav"
+      ],
+      "up": [
+        "audio/NumpadEnter-up.wav"
+      ]
+    },
+    "NumpadMultiply": {
+      "down": [
+        "audio/NumpadMultiply.wav"
+      ],
+      "up": [
+        "audio/NumpadMultiply-up.wav"
+      ]
+    },
+    "NumpadSubtract": {
+      "down": [
+        "audio/NumpadSubtract.wav"
+      ],
+      "up": [
+        "audio/NumpadSubtract-up.wav"
+      ]
+    },
+    "PageDown": {
+      "down": [
+        "audio/PageDown.wav"
+      ],
+      "up": [
+        "audio/PageDown-up.wav"
+      ]
+    },
+    "PageUp": {
+      "down": [
+        "audio/PageUp.wav"
+      ],
+      "up": [
+        "audio/PageUp-up.wav"
+      ]
+    },
+    "Pause": {
+      "down": [
+        "audio/Pause.wav"
+      ],
+      "up": [
+        "audio/Pause-up.wav"
+      ]
+    },
+    "Period": {
+      "down": [
+        "audio/Period.wav"
+      ],
+      "up": [
+        "audio/Period-up.wav"
+      ]
+    },
+    "PrintScreen": {
+      "down": [
+        "audio/PrintScreen.wav"
+      ],
+      "up": [
+        "audio/PrintScreen-up.wav"
+      ]
+    },
+    "Quote": {
+      "down": [
+        "audio/Quote.wav"
+      ],
+      "up": [
+        "audio/Quote-up.wav"
+      ]
+    },
+    "ScrollLock": {
+      "down": [
+        "audio/ScrollLock.wav"
+      ],
+      "up": [
+        "audio/ScrollLock-up.wav"
+      ]
+    },
+    "Semicolon": {
+      "down": [
+        "audio/Semicolon.wav"
+      ],
+      "up": [
+        "audio/Semicolon-up.wav"
+      ]
+    },
+    "ShiftLeft": {
+      "down": [
+        "audio/ShiftLeft.wav"
+      ],
+      "up": [
+        "audio/ShiftLeft-up.wav"
+      ]
+    },
+    "ShiftRight": {
+      "down": [
+        "audio/ShiftRight.wav"
+      ],
+      "up": [
+        "audio/ShiftRight-up.wav"
+      ]
+    },
+    "Slash": {
+      "down": [
+        "audio/Slash.wav"
+      ],
+      "up": [
+        "audio/Slash-up.wav"
+      ]
+    },
+    "Space": {
+      "down": [
+        "audio/Space.wav"
+      ],
+      "up": [
+        "audio/Space-up.wav"
+      ]
+    },
+    "Tab": {
+      "down": [
+        "audio/Tab.wav"
+      ],
+      "up": [
+        "audio/Tab-up.wav"
+      ]
+    },
+    "space": {
+      "down": [
+        "audio/Space.wav"
+      ],
+      "up": []
+    },
+    "enter": {
+      "down": [
+        "audio/Enter.wav",
+        "audio/NumpadEnter.wav"
+      ],
+      "up": []
+    },
+    "backspace": {
+      "down": [
+        "audio/Backspace.wav"
+      ],
+      "up": []
+    },
+    "tab": {
+      "down": [
+        "audio/Tab.wav"
+      ],
+      "up": []
+    },
+    "delete": {
+      "down": [
+        "audio/Delete.wav"
+      ],
+      "up": []
+    },
+    "shift": {
+      "down": [
+        "audio/ShiftLeft.wav",
+        "audio/ShiftRight.wav"
+      ],
+      "up": []
+    },
+    "ctrl": {
+      "down": [
+        "audio/ControlLeft.wav",
+        "audio/ControlRight.wav"
+      ],
+      "up": []
+    },
+    "alt": {
+      "down": [
+        "audio/AltLeft.wav",
+        "audio/AltRight.wav"
+      ],
+      "up": []
+    },
+    "win": {
+      "down": [
+        "audio/MetaLeft.wav",
+        "audio/MetaRight.wav"
+      ],
+      "up": []
+    },
+    "esc": {
+      "down": [
+        "audio/Escape.wav"
+      ],
+      "up": []
+    },
+    "arrow": {
+      "down": [
+        "audio/ArrowUp.wav",
+        "audio/ArrowDown.wav",
+        "audio/ArrowLeft.wav",
+        "audio/ArrowRight.wav"
+      ],
+      "up": []
+    },
+    "nav": {
+      "down": [
+        "audio/Home.wav",
+        "audio/End.wav",
+        "audio/PageUp.wav",
+        "audio/PageDown.wav",
+        "audio/Insert.wav"
+      ],
+      "up": []
+    },
+    "lock": {
+      "down": [
+        "audio/CapsLock.wav",
+        "audio/NumLock.wav",
+        "audio/ScrollLock.wav"
+      ],
+      "up": []
+    },
+    "function": {
+      "down": [
+        "audio/F1.wav",
+        "audio/F2.wav",
+        "audio/F3.wav",
+        "audio/F4.wav",
+        "audio/F5.wav",
+        "audio/F6.wav",
+        "audio/F7.wav",
+        "audio/F8.wav",
+        "audio/F9.wav",
+        "audio/F10.wav",
+        "audio/F11.wav",
+        "audio/F12.wav"
+      ],
+      "up": []
+    },
+    "print_screen": {
+      "down": [
+        "audio/PrintScreen.wav"
+      ],
+      "up": []
+    },
+    "pause": {
+      "down": [
+        "audio/Pause.wav"
+      ],
+      "up": []
+    },
+    "menu": {
+      "down": [
+        "audio/ContextMenu.wav"
+      ],
+      "up": []
+    },
+    "numpad": {
+      "down": [
+        "audio/Numpad0.wav",
+        "audio/Numpad1.wav",
+        "audio/Numpad2.wav",
+        "audio/Numpad3.wav",
+        "audio/Numpad4.wav",
+        "audio/Numpad5.wav",
+        "audio/Numpad6.wav",
+        "audio/Numpad7.wav",
+        "audio/Numpad8.wav",
+        "audio/Numpad9.wav",
+        "audio/NumpadAdd.wav",
+        "audio/NumpadSubtract.wav",
+        "audio/NumpadMultiply.wav",
+        "audio/NumpadDivide.wav",
+        "audio/NumpadDecimal.wav",
+        "audio/NumpadEnter.wav"
+      ],
+      "up": []
+    },
+    "regular": {
+      "down": [
+        "audio/KeyK.wav",
+        "audio/Backslash.wav",
+        "audio/Semicolon.wav",
+        "audio/KeyZ.wav",
+        "audio/KeyH.wav",
+        "audio/Digit7.wav",
+        "audio/Digit3.wav",
+        "audio/KeyU.wav",
+        "audio/Digit2.wav",
+        "audio/Comma.wav",
+        "audio/KeyO.wav",
+        "audio/Digit0.wav",
+        "audio/KeyV.wav",
+        "audio/Digit1.wav",
+        "audio/KeyW.wav",
+        "audio/KeyJ.wav",
+        "audio/KeyA.wav",
+        "audio/KeyL.wav",
+        "audio/Digit9.wav",
+        "audio/KeyE.wav",
+        "audio/Digit4.wav",
+        "audio/KeyC.wav",
+        "audio/Equal.wav",
+        "audio/BracketRight.wav",
+        "audio/KeyX.wav",
+        "audio/KeyQ.wav",
+        "audio/KeyR.wav",
+        "audio/Slash.wav",
+        "audio/Period.wav",
+        "audio/Backquote.wav",
+        "audio/Digit6.wav",
+        "audio/KeyG.wav",
+        "audio/Digit8.wav",
+        "audio/KeyF.wav",
+        "audio/KeyT.wav",
+        "audio/KeyP.wav",
+        "audio/KeyI.wav",
+        "audio/KeyB.wav",
+        "audio/Quote.wav",
+        "audio/KeyY.wav",
+        "audio/Digit5.wav",
+        "audio/BracketLeft.wav",
+        "audio/Minus.wav",
+        "audio/KeyD.wav",
+        "audio/KeyM.wav",
+        "audio/KeyS.wav",
+        "audio/KeyN.wav"
+      ],
+      "up": []
+    }
+  },
+  "verified": true,
+  "provenance": "License verified: the Mechvibes page declares MIT and credits Chris Brodie as pack maker and Ploszy as the recording. The local pack is a byte-identical conversion of the upstream ZIP: 104/104 definitions and 208/208 WAV files match.",
+  "verification_note": "MechKeys did not record this pack. The Mechvibes publisher lists Chris Brodie as the pack maker and Ploszy as the recording, under the MIT license. Copyright remains with Chris Brodie. The original recording credit is preserved.",
+  "attribution": "MIT: include the copyright notice and permission notice with copies or substantial portions. Pack by Chris Brodie; recording by Ploszy.",
+  "copyright": "Copyright (c) 2026 Chris Brodie",
+  "audit_date": "2026-11-25",
+  "license_evidence": "https://mechvibes.com/sound-packs/gravastar-v75-ploszy-asmr-rip (License: MIT; recorded by Ploszy); MIT text reproduced at https://ahleksu.dev/sounds/LICENSE.txt (Copyright (c) 2026 Chris Brodie); Mechvibes pack id mv-190c286587084ed1b9097b3b0ac76028; ZIP SHA-256 F72460C4F311DD9D275C2B9A7DEC3EA7040BA54A6E9A80A8FC8E485C154CEFF6; 104/104 definition and 208/208 WAV hash match on 2026-11-25."
+}

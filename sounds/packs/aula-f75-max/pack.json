@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "id": "aula-f75-max",
+  "name": "AULA F75 Max",
+  "brand": "AULA",
+  "switch": "Leobog Reaper",
+  "type": "linear",
+  "description": "AULA F75 Max with Leobog Reaper switches, by SL4RZX (samuel quiceno). Converted from the exact Mechvibes V2 pack.",
+  "author": "samuel quiceno (SL4RZX)",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://mechvibes.com/sound-packs/aula-f75-max-leobog-reaper-switch-2",
+  "version": "1",
+  "normalize": "pack",
+  "gain": 1.0,
+  "pitch_variation": 0.0,
+  "sounds": {
+    "Space": {
+      "down": [
+        "audio/Space.wav"
+      ],
+      "up": []
+    },
+    "Digit1": {
+      "down": [
+        "audio/Digit1.wav"
+      ],
+      "up": []
+    },
+    "Digit2": {
+      "down": [
+        "audio/Digit2.wav"
+      ],
+      "up": []
+    },
+    "Digit3": {
+      "down": [
+        "audio/Digit3.wav"
+      ],
+      "up": []
+    },
+    "Digit4": {
+      "down": [
+        "audio/Digit4.wav"
+      ],
+      "up": []
+    },
+    "Digit5": {
+      "down": [
+        "audio/Digit5.wav"
+      ],
+      "up": []
+    },
+    "Digit6": {
+      "down": [
+        "audio/Digit6.wav"
+      ],
+      "up": []
+    },
+    "Digit7": {
+      "down": [
+        "audio/Digit7.wav"
+      ],
+      "up": []
+    },
+    "Digit8": {
+      "down": [
+        "audio/Digit8.wav"
+      ],
+      "up": []
+    },
+    "Backspace": {
+      "down": [
+        "audio/Backspace.wav"
+      ],
+      "up": []
+    },
+    "Enter": {
+      "down": [
+        "audio/Enter.wav"
+      ],
+      "up": []
+    },
+    "ShiftLeft": {
+      "down": [
+        "audio/ShiftLeft.wav"
+      ],
+      "up": []
+    },
+    "ShiftRight": {
+      "down": [
+        "audio/ShiftRight.wav"
+      ],
+      "up": []
+    },
+    "KeyQ": {
+      "down": [
+        "audio/KeyQ.wav"
+      ],
+      "up": []
+    },
+    "KeyW": {
+      "down": [
+        "audio/KeyW.wav"
+      ],
+      "up": []
+    },
+    "KeyE": {
+      "down": [
+        "audio/KeyE.wav"
+      ],
+      "up": []
+    },
+    "KeyR": {
+      "down": [
+        "audio/KeyR.wav"
+      ],
+      "up": []
+    },
+    "KeyT": {
+      "down": [
+        "audio/KeyT.wav"
+      ],
+      "up": []
+    },
+    "KeyY": {
+      "down": [
+        "audio/KeyY.wav"
+      ],
+      "up": []
+    },
+    "KeyU": {
+      "down": [
+        "audio/KeyU.wav"
+      ],
+      "up": []
+    },
+    "KeyI": {
+      "down": [
+        "audio/KeyI.wav"
+      ],
+      "up": []
+    },
+    "KeyO": {
+      "down": [
+        "audio/KeyO.wav"
+      ],
+      "up": []
+    },
+    "KeyP": {
+      "down": [
+        "audio/KeyP.wav"
+      ],
+      "up": []
+    },
+    "KeyA": {
+      "down": [
+        "audio/KeyA.wav"
+      ],
+      "up": []
+    },
+    "KeyS": {
+      "down": [
+        "audio/KeyS.wav"
+      ],
+      "up": []
+    },
+    "KeyD": {
+      "down": [
+        "audio/KeyD.wav"
+      ],
+      "up": []
+    },
+    "KeyF": {
+      "down": [
+        "audio/KeyF.wav"
+      ],
+      "up": []
+    },
+    "KeyG": {
+      "down": [
+        "audio/KeyG.wav"
+      ],
+      "up": []
+    },
+    "KeyH": {
+      "down": [
+        "audio/KeyH.wav"
+      ],
+      "up": []
+    },
+    "KeyJ": {
+      "down": [
+        "audio/KeyJ.wav"
+      ],
+      "up": []
+    },
+    "KeyK": {
+      "down": [
+        "audio/KeyK.wav"
+      ],
+      "up": []
+    },
+    "KeyL": {
+      "down": [
+        "audio/KeyL.wav"
+      ],
+      "up": []
+    },
+    "KeyZ": {
+      "down": [
+        "audio/KeyZ.wav"
+      ],
+      "up": []
+    },
+    "KeyX": {
+      "down": [
+        "audio/KeyX.wav"
+      ],
+      "up": []
+    },
+    "KeyC": {
+      "down": [
+        "audio/KeyC.wav"
+      ],
+      "up": []
+    },
+    "KeyV": {
+      "down": [
+        "audio/KeyV.wav"
+      ],
+      "up": []
+    },
+    "KeyB": {
+      "down": [
+        "audio/KeyB.wav"
+      ],
+      "up": []
+    },
+    "KeyN": {
+      "down": [
+        "audio/KeyN.wav"
+      ],
+      "up": []
+    },
+    "KeyM": {
+      "down": [
+        "audio/KeyM.wav"
+      ],
+      "up": []
+    },
+    "Comma": {
+      "down": [
+        "audio/Comma.wav"
+      ],
+      "up": []
+    },
+    "Period": {
+      "down": [
+        "audio/Period.wav"
+      ],
+      "up": []
+    },
+    "Slash": {
+      "down": [
+        "audio/Slash.wav"
+      ],
+      "up": []
+    },
+    "Semicolon": {
+      "down": [
+        "audio/Semicolon.wav"
+      ],
+      "up": []
+    },
+    "Quote": {
+      "down": [
+        "audio/Quote.wav"
+      ],
+      "up": []
+    },
+    "BracketLeft": {
+      "down": [
+        "audio/BracketLeft.wav"
+      ],
+      "up": []
+    },
+    "BracketRight": {
+      "down": [
+        "audio/BracketRight.wav"
+      ],
+      "up": []
+    },
+    "Minus": {
+      "down": [
+        "audio/Minus.wav"
+      ],
+      "up": []
+    },
+    "Equal": {
+      "down": [
+        "audio/Equal.wav"
+      ],
+      "up": []
+    },
+    "Digit9": {
+      "down": [
+        "audio/Digit9.wav"
+      ],
+      "up": []
+    },
+    "Digit0": {
+      "down": [
+        "audio/Digit0.wav"
+      ],
+      "up": []
+    },
+    "ControlRight": {
+      "down": [
+        "audio/ControlRight.wav"
+      ],
+      "up": []
+    },
+    "ContextMenu": {
+      "down": [
+        "audio/ContextMenu.wav"
+      ],
+      "up": []
+    },
+    "MetaRight": {
+      "down": [
+        "audio/MetaRight.wav"
+      ],
+      "up": []
+    },
+    "AltRight": {
+      "down": [
+        "audio/AltRight.wav"
+      ],
+      "up": []
+    },
+    "ControlLeft": {
+      "down": [
+        "audio/ControlLeft.wav"
+      ],
+      "up": []
+    },
+    "MetaLeft": {
+      "down": [
+        "audio/MetaLeft.wav"
+      ],
+      "up": []
+    },
+    "AltLeft": {
+      "down": [
+        "audio/AltLeft.wav"
+      ],
+      "up": []
+    },
+    "CapsLock": {
+      "down": [
+        "audio/CapsLock.wav"
+      ],
+      "up": []
+    },
+    "Tab": {
+      "down": [
+        "audio/Tab.wav"
+      ],
+      "up": []
+    },
+    "Backquote": {
+      "down": [
+        "audio/Backquote.wav"
+      ],
+      "up": []
+    },
+    "Backslash": {
+      "down": [
+        "audio/Backslash.wav"
+      ],
+      "up": []
+    },
+    "space": {
+      "down": [
+        "audio/Space.wav"
+      ],
+      "up": []
+    },
+    "enter": {
+      "down": [
+        "audio/Enter.wav"
+      ],
+      "up": []
+    },
+    "backspace": {
+      "down": [
+        "audio/Backspace.wav"
+      ],
+      "up": []
+    },
+    "tab": {
+      "down": [
+        "audio/Tab.wav"
+      ],
+      "up": []
+    },
+    "shift": {
+      "down": [
+        "audio/ShiftLeft.wav",
+        "audio/ShiftRight.wav"
+      ],
+      "up": []
+    },
+    "ctrl": {
+      "down": [
+        "audio/ControlLeft.wav",
+        "audio/ControlRight.wav"
+      ],
+      "up": []
+    },
+    "alt": {
+      "down": [
+        "audio/AltLeft.wav",
+        "audio/AltRight.wav"
+      ],
+      "up": []
+    },
+    "win": {
+      "down": [
+        "audio/MetaLeft.wav",
+        "audio/MetaRight.wav"
+      ],
+      "up": []
+    },
+    "lock": {
+      "down": [
+        "audio/CapsLock.wav"
+      ],
+      "up": []
+    },
+    "menu": {
+      "down": [
+        "audio/ContextMenu.wav"
+      ],
+      "up": []
+    },
+    "regular": {
+      "down": [
+        "audio/Digit4.wav",
+        "audio/Quote.wav",
+        "audio/KeyW.wav",
+        "audio/Digit8.wav",
+        "audio/KeyG.wav",
+        "audio/Digit3.wav",
+        "audio/KeyL.wav",
+        "audio/Digit1.wav",
+        "audio/BracketLeft.wav",
+        "audio/KeyB.wav",
+        "audio/KeyO.wav",
+        "audio/Period.wav",
+        "audio/KeyX.wav",
+        "audio/KeyN.wav",
+        "audio/Digit6.wav",
+        "audio/KeyH.wav",
+        "audio/KeyT.wav",
+        "audio/KeyA.wav",
+        "audio/KeyC.wav",
+        "audio/KeyY.wav",
+        "audio/Comma.wav",
+        "audio/Digit7.wav",
+        "audio/KeyM.wav",
+        "audio/Digit5.wav",
+        "audio/KeyZ.wav",
+        "audio/KeyE.wav",
+        "audio/Digit0.wav",
+        "audio/Digit9.wav",
+        "audio/Digit2.wav",
+        "audio/KeyI.wav",
+        "audio/Semicolon.wav",
+        "audio/KeyF.wav",
+        "audio/Backslash.wav",
+        "audio/KeyK.wav",
+        "audio/KeyD.wav",
+        "audio/KeyJ.wav",
+        "audio/Equal.wav",
+        "audio/Slash.wav",
+        "audio/Minus.wav",
+        "audio/KeyV.wav",
+        "audio/Backquote.wav",
+        "audio/KeyS.wav",
+        "audio/KeyR.wav",
+        "audio/BracketRight.wav",
+        "audio/KeyQ.wav",
+        "audio/KeyU.wav",
+        "audio/KeyP.wav"
+      ],
+      "up": []
+    }
+  },
+  "verified": true,
+  "provenance": "License verified: the Mechvibes page by SL4RZX (samuel quiceno) declares CC0 1.0. The local pack is a byte-identical conversion of the upstream ZIP: 61/61 definitions and 61/61 WAV files match.",
+  "verification_note": "MechKeys did not record this pack. The upstream publisher dedicates it to the public domain under CC0 1.0; attribution is not required, but MechKeys credits SL4RZX.",
+  "attribution": "CC0 1.0: no attribution required; credited to SL4RZX (samuel quiceno).",
+  "copyright": "CC0 1.0 Universal (public domain dedication)",
+  "audit_date": "2026-11-25",
+  "license_evidence": "https://mechvibes.com/sound-packs/aula-f75-max-leobog-reaper-switch-2 (License: CC0); Mechvibes pack id mv-a69be47013ba40fa820791965325c2d0; ZIP SHA-256 28D1FD1AE54639D9A59B97A33A2E93EA028725A1694BD7EBDCF251CF9F997FF4; 61/61 definition and WAV hash match on 2026-11-25."
+}

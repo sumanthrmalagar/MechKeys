@@ -1,0 +1,139 @@
+name: Linux CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      package:
+        description: Build distributable Linux artifacts
+        required: false
+        type: boolean
+        default: false
+      ref:
+        description: Git ref to check out
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3 python3-venv python3-dev python3-tk \
+            build-essential linux-libc-dev \
+            libportaudio2 libsndfile1 \
+            libx11-6 libxkbcommon0 python3-gi libgirepository1.0-dev \
+            gir1.2-ayatanaappindicator3-0.1 xvfb
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .venv-ci
+          .venv-ci/bin/pip install --upgrade pip
+          .venv-ci/bin/pip install -r requirements-dev.txt
+
+      - name: Dependency audit
+        run: .venv-ci/bin/python -m pip_audit -r requirements.txt
+
+      - name: Unit tests
+        run: xvfb-run -a .venv-ci/bin/python -m unittest discover -s tests -v
+
+      - name: Validate config and packs
+        run: xvfb-run -a .venv-ci/bin/python main.py --validate
+
+  package:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || inputs.package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3 python3-venv python3-dev python3-tk \
+            build-essential linux-libc-dev \
+            libportaudio2 libsndfile1 \
+            libx11-6 libxkbcommon0 python3-gi libgirepository1.0-dev \
+            gir1.2-ayatanaappindicator3-0.1 xvfb
+
+      - name: Read version
+        id: version
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import pathlib
+          import re
+          text = pathlib.Path("mechkeys/__init__.py").read_text(encoding="utf-8")
+          match = re.search(r'__version__\s*=\s*"([^"]+)"', text)
+          if not match:
+              raise SystemExit("Could not read mechkeys/__init__.py version")
+          print(f"value={match.group(1)}")
+          PY
+
+      - name: Build Linux packages
+        # pynput imports its X11 backend at import time, so the headless
+        # runner needs a virtual display while the tests and packaging run.
+        run: xvfb-run -a bash build-release.sh --deb --skip-tests
+
+      - name: Smoke test the packaged artifact
+        run: |
+          set -euo pipefail
+          tarball="$(find dist -maxdepth 1 -name 'MechKeys-*-linux-*.tar.gz' -print -quit)"
+          test -n "$tarball"
+          deb="$(find dist -maxdepth 1 -name 'MechKeys-*.deb' -print -quit)"
+          test -n "$deb"
+          dpkg-deb --info "$deb" >/dev/null
+
+          rm -rf /tmp/mechkeys-smoke
+          mkdir -p /tmp/mechkeys-smoke
+          tar -xzf "$tarball" -C /tmp/mechkeys-smoke
+          test -f /tmp/mechkeys-smoke/MechKeys/PACK_SCHEMA.md
+          for retired in \
+            hyperx-alloy-cherry-mx-blue \
+            iqunix-q66-holy-panda \
+            keychron-q3-blue-x \
+            wob-rainy-75-pro \
+            wuque-ikki68-aurora; do
+            test ! -d "/tmp/mechkeys-smoke/MechKeys/sounds/packs/$retired"
+          done
+
+          export MECHKEYS_PORTABLE="$RUNNER_TEMP/mechkeys-smoke-data"
+          xvfb-run -a /tmp/mechkeys-smoke/MechKeys/mechkeys --version
+          xvfb-run -a /tmp/mechkeys-smoke/MechKeys/mechkeys --validate
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MechKeys-linux-${{ steps.version.outputs.value }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            dist/MechKeys-*-linux-*.tar.gz
+            dist/MechKeys-*.deb
+            dist/SHA256SUMS-*.txt

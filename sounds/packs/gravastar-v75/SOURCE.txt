@@ -1,0 +1,10 @@
+Pack: GravaStar V75
+Pack maker: Chris Brodie
+Recording: Ploszy
+License: MIT
+Format: Mechvibes V2
+Original folder: GravaStar V75
+Original source: https://mechvibes.com/sound-packs/gravastar-v75-ploszy-asmr-rip
+Original archive SHA-256: F72460C4F311DD9D275C2B9A7DEC3EA7040BA54A6E9A80A8FC8E485C154CEFF6
+Source SHA-256: d8a42d25d69f96b49f096a6d62e6f499df6e517f95cdbb86e116507bc05d7a96
+Conversion evidence: 104/104 definitions and 208/208 WAVs byte-identical to a fresh conversion of the upstream ZIP (2026-11-25)

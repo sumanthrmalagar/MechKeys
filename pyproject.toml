@@ -1,0 +1,60 @@
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+# Keep CI focused on real defects and unused imports. The codebase predates
+# ruff, so broader style rules are intentionally opt-in.
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests insert the repository root into sys.path before importing mechkeys.
+"tests/*.py" = ["E402"]
+
+[tool.coverage.run]
+source = ["mechkeys"]
+# Tk windows need a display and are exercised manually; the headless core is
+# what the coverage gate protects.
+omit = [
+    "mechkeys/about_ui.py",
+    "mechkeys/pack_manager.py",
+    "mechkeys/pack_ui.py",
+    "mechkeys/settings_ui.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = false
+disallow_untyped_defs = false
+warn_return_any = false
+warn_unused_ignores = false
+no_implicit_optional = false
+follow_imports = "skip"
+
+# Type-check the pure, dependency-light modules first. Tk and PortAudio
+# wrappers are covered by unit tests and manual checks.
+files = [
+    "mechkeys/categories.py",
+    "mechkeys/schedule.py",
+    "mechkeys/control.py",
+    "mechkeys/diagnostics.py",
+    "mechkeys/config.py",
+    "mechkeys/profiles.py",
+    "mechkeys/apps.py",
+    "mechkeys/mouse.py",
+    "mechkeys/benchmark.py",
+    "mechkeys/pack_creator.py",
+    "mechkeys/mic_activity.py",
+    "mechkeys/tracing.py",
+    "mechkeys/privacy.py",
+    "mechkeys/windows_input.py",
+]

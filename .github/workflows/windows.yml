@@ -1,0 +1,284 @@
+name: Windows CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      package:
+        description: Build distributable Windows artifacts
+        required: false
+        type: boolean
+        default: false
+      ref:
+        description: Git ref to check out
+        required: false
+        type: string
+        default: ""
+    secrets:
+      MECHKEYS_SIGN_CERT:
+        required: false
+      MECHKEYS_SIGN_PASSWORD:
+        required: false
+      MECHKEYS_SIGN_THUMBPRINT:
+        required: false
+      MECHKEYS_SIGN_SELF_SIGNED:
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Dependency audit
+        run: python -m pip_audit -r requirements.txt
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Coverage
+        run: |
+          python -m coverage run --source=mechkeys -m unittest discover -s tests
+          python -m coverage report --fail-under=42
+
+      - name: Validate config and packs
+        run: python main.py --validate
+
+      - name: Ruff
+        run: python -m ruff check mechkeys tests
+
+      - name: Mypy
+        run: python -m mypy
+
+  package:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || inputs.package
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $text = Get-Content "mechkeys/__init__.py" -Raw
+          if ($text -notmatch '__version__\s*=\s*"([^"]+)"') {
+            throw "Could not read mechkeys/__init__.py version"
+          }
+          "value=$($Matches[1])" >> $env:GITHUB_OUTPUT
+
+      - name: Import signing certificate
+        shell: pwsh
+        env:
+          SIGN_CERT_B64: ${{ secrets.MECHKEYS_SIGN_CERT }}
+          SIGN_CERT_PASSWORD: ${{ secrets.MECHKEYS_SIGN_PASSWORD }}
+        run: |
+          if (-not $env:SIGN_CERT_B64) {
+            Write-Host "No signing certificate secret; building unsigned."
+            exit 0
+          }
+          if (-not $env:SIGN_CERT_PASSWORD) {
+            throw "MECHKEYS_SIGN_PASSWORD is empty."
+          }
+
+          $pfx = Join-Path $env:RUNNER_TEMP "MechKeys-signing.pfx"
+          [IO.File]::WriteAllBytes(
+            $pfx,
+            [Convert]::FromBase64String($env:SIGN_CERT_B64)
+          )
+
+          $secure = ConvertTo-SecureString $env:SIGN_CERT_PASSWORD -AsPlainText -Force
+          $cert = @(
+            Import-PfxCertificate `
+              -FilePath $pfx `
+              -CertStoreLocation Cert:\CurrentUser\My `
+              -Password $secure
+          ) | Select-Object -First 1
+          if (-not $cert) { throw "The PFX did not contain a certificate." }
+
+          $cer = Join-Path $env:RUNNER_TEMP "MechKeys-code-signing.cer"
+          Export-Certificate -Cert $cert -FilePath $cer -Type CERT | Out-Null
+          certutil -user -addstore -f Root $cer | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "Could not add the certificate to CurrentUser Root." }
+          certutil -user -addstore -f TrustedPublisher $cer | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "Could not add the certificate to CurrentUser TrustedPublisher." }
+
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item $cer "dist\MechKeys-code-signing.cer" -Force
+
+          "MECHKEYS_SIGN_CERT=$pfx" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "MECHKEYS_SIGN_THUMBPRINT=$($cert.Thumbprint)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Imported signing certificate $($cert.Thumbprint)"
+
+      - name: Build Windows artifacts
+        shell: pwsh
+        run: |
+          $buildArgs = @('-SkipTests')
+          if ($env:MECHKEYS_SIGN_CERT -or $env:MECHKEYS_SIGN_THUMBPRINT) {
+            $buildArgs += '-Sign'
+          }
+          & powershell -ExecutionPolicy Bypass -File .\build-release.ps1 @buildArgs
+          if ($LASTEXITCODE -ne 0) {
+            throw "build-release.ps1 failed ($LASTEXITCODE)"
+          }
+
+      - name: Smoke test the packaged executable
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path "dist/MechKeys/MechKeys.exe").Path
+          if (-not (Test-Path $exe)) { throw "Packaged executable missing: $exe" }
+          $env:MECHKEYS_PORTABLE = Join-Path $env:RUNNER_TEMP "mechkeys-smoke"
+          $versionOut = Join-Path $env:RUNNER_TEMP "mechkeys-version.txt"
+          $versionErr = Join-Path $env:RUNNER_TEMP "mechkeys-version.err.txt"
+          $version = Start-Process -FilePath $exe -ArgumentList "--version" `
+            -RedirectStandardOutput $versionOut -RedirectStandardError $versionErr `
+            -Wait -PassThru
+          if ($version.ExitCode -ne 0) {
+            throw "--version failed ($($version.ExitCode)): $(Get-Content $versionErr -Raw -ErrorAction SilentlyContinue)"
+          }
+          $versionText = Get-Content $versionOut -Raw
+          if ($versionText -notmatch "MechKeys \d+\.\d+\.\d+") {
+            throw "--version output was unexpected: $versionText"
+          }
+          $validateOut = Join-Path $env:RUNNER_TEMP "mechkeys-validate.txt"
+          $validateErr = Join-Path $env:RUNNER_TEMP "mechkeys-validate.err.txt"
+          $validate = Start-Process -FilePath $exe -ArgumentList "--validate" `
+            -RedirectStandardOutput $validateOut -RedirectStandardError $validateErr `
+            -Wait -PassThru
+          if ($validate.ExitCode -ne 0) {
+            throw "--validate failed ($($validate.ExitCode)): $(Get-Content $validateErr -Raw -ErrorAction SilentlyContinue)"
+          }
+          if (-not (Test-Path "dist/MechKeys/PACK_SCHEMA.md")) {
+            throw "PACK_SCHEMA.md is missing from the artifact"
+          }
+
+      - name: Smoke test the installer
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem "dist/MechKeys-*-Setup.exe" |
+            Select-Object -First 1
+          if (-not $setup) { throw "Installer was not built" }
+          $installDir = Join-Path $env:RUNNER_TEMP "mechkeys-install"
+          Remove-Item $installDir -Recurse -Force -ErrorAction SilentlyContinue
+          $install = Start-Process -FilePath $setup.FullName `
+            -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", `
+              "/TASKS=", "/DIR=$installDir" `
+            -Wait -PassThru
+          if ($install.ExitCode -ne 0) {
+            throw "Installer exited with $($install.ExitCode)"
+          }
+          $exe = Join-Path $installDir "MechKeys.exe"
+          if (-not (Test-Path $exe)) { throw "Installed executable missing: $exe" }
+          foreach ($retired in @(
+            "hyperx-alloy-cherry-mx-blue",
+            "iqunix-q66-holy-panda",
+            "keychron-q3-blue-x",
+            "wob-rainy-75-pro",
+            "wuque-ikki68-aurora"
+          )) {
+            if (Test-Path (Join-Path $installDir "sounds/packs/$retired")) {
+              throw "Installer contains retired pack: $retired"
+            }
+          }
+          $env:MECHKEYS_PORTABLE = Join-Path $env:RUNNER_TEMP "mechkeys-installed-smoke"
+          $versionOut = Join-Path $env:RUNNER_TEMP "mechkeys-installed-version.txt"
+          $version = Start-Process -FilePath $exe -ArgumentList "--version" `
+            -RedirectStandardOutput $versionOut -Wait -PassThru
+          if ($version.ExitCode -ne 0) {
+            throw "Installed --version failed ($($version.ExitCode))"
+          }
+          if ((Get-Content $versionOut -Raw) -notmatch "MechKeys \d+\.\d+\.\d+") {
+            throw "Installed --version output was unexpected"
+          }
+          $validateOut = Join-Path $env:RUNNER_TEMP "mechkeys-installed-validate.txt"
+          $validate = Start-Process -FilePath $exe -ArgumentList "--validate" `
+            -RedirectStandardOutput $validateOut -Wait -PassThru
+          if ($validate.ExitCode -ne 0) {
+            throw "Installed --validate failed ($($validate.ExitCode))"
+          }
+          $uninstaller = Join-Path $installDir "unins000.exe"
+          if (Test-Path $uninstaller) {
+            $uninstall = Start-Process -FilePath $uninstaller `
+              -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" `
+              -Wait -PassThru
+            if ($uninstall.ExitCode -ne 0) {
+              throw "Uninstaller exited with $($uninstall.ExitCode)"
+            }
+          }
+
+      - name: Record Windows signing status
+        shell: pwsh
+        env:
+          MECHKEYS_SIGN_SELF_SIGNED: ${{ secrets.MECHKEYS_SIGN_SELF_SIGNED }}
+        run: |
+          if ($env:MECHKEYS_SIGN_THUMBPRINT) {
+            if ($env:MECHKEYS_SIGN_SELF_SIGNED -eq 'true') {
+              $status = "SELF-SIGNED Windows artifacts. Certificate: MechKeys-code-signing.cer; SHA1 thumbprint: $($env:MECHKEYS_SIGN_THUMBPRINT). The certificate is not trusted by default; Windows SmartScreen may warn. Verify the SHA-256 checksum and the attached certificate before running."
+            }
+            else {
+              $status = "Windows artifacts are Authenticode signed for this build."
+            }
+          }
+          else {
+            $status = "UNSIGNED Windows artifacts."
+          }
+          Set-Content -Path "dist/SIGNING_STATUS.txt" -Value $status -Encoding ascii
+          Get-Content "dist/SIGNING_STATUS.txt"
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MechKeys-windows-${{ steps.version.outputs.value }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            dist/MechKeys-*-onedir-win64.zip
+            dist/MechKeys-*-Setup.exe
+            dist/MechKeys-code-signing.cer
+            dist/SHA256SUMS-*.txt
+            dist/SIGNING_STATUS.txt

@@ -1,0 +1,27 @@
+MechKeys includes eleven community sound packs: ten published under the MIT
+license and one dedicated to the public domain under CC0 1.0.
+
+MechKeys did not record these sounds. The upstream repositories/pages publish
+the audio under those licenses; MechKeys verified the license documents and
+byte-compared a fresh conversion with the local WAV files for the community V2
+packs that declare a permissive license. Copyright remains with the original
+authors. Attribution and license texts are included with the application.
+
+The creator, license, attribution requirements, copyright, original source and
+license document for each pack are shown in the app under:
+
+  Sound pack > Pack details...
+
+They are also listed in:
+
+  sounds/packs/THIRD_PARTY_NOTICES.md
+
+Five additional local imports had a "Personal use only" license and were
+removed from the project; they are NOT included in this installer, the working
+tree or any release artifact. Their source, creator and archive evidence are
+retained in:
+
+  sounds/UNVERIFIED_PACKS.md
+
+MechKeys' own MIT license does not grant rights to third-party recordings. If
+you redistribute a modified build, keep the third-party notices with it.

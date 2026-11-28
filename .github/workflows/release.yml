@@ -1,0 +1,283 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to build (leave empty for a dry run)
+        required: false
+        type: string
+      publish_draft:
+        description: Create or update the draft GitHub Release
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      tag: ${{ steps.release.outputs.tag }}
+      ref: ${{ steps.release.outputs.ref }}
+      create_release: ${{ steps.release.outputs.create_release }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Determine release metadata
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_PUBLISH: ${{ inputs.publish_draft }}
+        run: |
+          set -euo pipefail
+
+          version="$(python3 -c 'import pathlib, re; text = pathlib.Path("mechkeys/__init__.py").read_text(encoding="utf-8"); match = re.search(r"__version__\s*=\s*\"([^\"]+)\"", text); print(match.group(1) if match else "")')"
+          test -n "$version"
+
+          if [ -n "${EVENT_TAG}" ]; then
+            tag="${EVENT_TAG}"
+            ref="${GITHUB_REF}"
+            create_release=true
+          elif [ -n "${INPUT_TAG}" ]; then
+            tag="${INPUT_TAG}"
+            ref="refs/tags/${tag}"
+            if ! git rev-parse --verify "${ref}^{commit}" >/dev/null 2>&1; then
+              git fetch --force origin "${ref}:${ref}"
+            fi
+            create_release="${INPUT_PUBLISH:-false}"
+          else
+            tag=""
+            ref="${GITHUB_SHA}"
+            create_release=false
+          fi
+
+          if [ -n "$tag" ]; then
+            case "$tag" in
+              v*) ;;
+              *) echo "Release tag must start with 'v': $tag" >&2; exit 1 ;;
+            esac
+            if [ "${tag#v}" != "$version" ]; then
+              echo "Tag ${tag} does not match mechkeys/__init__.py version ${version}" >&2
+              exit 1
+            fi
+            git rev-parse --verify "${ref}^{commit}" >/dev/null
+          fi
+
+          if [ "$create_release" = "true" ]; then
+            if gh release view "$tag" --json isDraft --jq '.isDraft' >/tmp/mechkeys-draft 2>/dev/null; then
+              if [ "$(cat /tmp/mechkeys-draft)" != "true" ]; then
+                echo "A published release already exists for ${tag}; refusing to overwrite it." >&2
+                exit 1
+              fi
+            fi
+          fi
+
+          {
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "ref=$ref"
+            echo "create_release=$create_release"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Version: $version"
+          echo "Tag: ${tag:-<dry run>}"
+          echo "Ref: $ref"
+          echo "Create draft release: $create_release"
+
+  windows:
+    needs: validate
+    uses: ./.github/workflows/windows.yml
+    with:
+      package: true
+      ref: ${{ needs.validate.outputs.ref }}
+    secrets: inherit
+
+  linux:
+    needs: validate
+    uses: ./.github/workflows/linux.yml
+    with:
+      package: true
+      ref: ${{ needs.validate.outputs.ref }}
+    secrets: inherit
+
+  publish:
+    needs: [validate, windows, linux]
+    if: needs.validate.outputs.create_release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.validate.outputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: MechKeys-windows-${{ needs.validate.outputs.version }}
+          path: downloaded/windows
+
+      - name: Download Linux artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: MechKeys-linux-${{ needs.validate.outputs.version }}
+          path: downloaded/linux
+
+      - name: Verify artifacts and build checksums
+        shell: bash
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          for platform in windows linux; do
+            manifest="$(find "downloaded/$platform" -maxdepth 1 -name 'SHA256SUMS-*.txt' -print -quit)"
+            if [ -z "$manifest" ]; then
+              echo "Missing checksum manifest for $platform" >&2
+              exit 1
+            fi
+            while read -r hash name; do
+              [ -n "${name:-}" ] || continue
+              hash="$(printf '%s' "$hash" | tr '[:upper:]' '[:lower:]')"
+              actual="$(sha256sum "downloaded/$platform/$name" | awk '{print $1}')"
+              if [ "$actual" != "$hash" ]; then
+                echo "Checksum mismatch for $platform/$name" >&2
+                exit 1
+              fi
+            done < <(sed 's/\r$//' "$manifest")
+          done
+
+          test "$(find downloaded/windows -maxdepth 1 -name '*-onedir-win64.zip' | wc -l)" -eq 1
+          test "$(find downloaded/windows -maxdepth 1 -name '*-Setup.exe' | wc -l)" -eq 1
+          test "$(find downloaded/windows -maxdepth 1 -name 'SIGNING_STATUS.txt' | wc -l)" -eq 1
+          test "$(find downloaded/windows -maxdepth 1 -name '*.cer' | wc -l)" -eq 1
+          test "$(find downloaded/linux -maxdepth 1 -name '*-linux-*.tar.gz' | wc -l)" -eq 1
+          test "$(find downloaded/linux -maxdepth 1 -name '*.deb' | wc -l)" -eq 1
+
+          mkdir -p release-assets
+          cp downloaded/windows/*.zip downloaded/windows/*.exe \
+             downloaded/windows/*.cer \
+             downloaded/windows/SIGNING_STATUS.txt release-assets/
+          cp downloaded/linux/*.tar.gz downloaded/linux/*.deb release-assets/
+          (
+            cd release-assets
+            sha256sum * > "SHA256SUMS-${VERSION}.txt"
+            sha256sum -c "SHA256SUMS-${VERSION}.txt"
+          )
+
+          test -f "release-assets/MechKeys-${VERSION}-onedir-win64.zip"
+          test -f "release-assets/MechKeys-${VERSION}-Setup.exe"
+          test -f "release-assets/MechKeys-${VERSION}-linux-x86_64.tar.gz"
+          test -f "release-assets/MechKeys-${VERSION}-amd64.deb"
+          test -f "release-assets/MechKeys-code-signing.cer"
+
+      - name: Build release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.validate.outputs.version }}
+          TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          previous_tag="$(git describe --tags --abbrev=0 --exclude="$TAG" "${TAG}^" 2>/dev/null || true)"
+          api_args=(-f "tag_name=${TAG}")
+          if [ -n "$previous_tag" ]; then
+            api_args+=(-f "previous_tag_name=${previous_tag}")
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" "${api_args[@]}" > generated-notes.json
+          jq -r .body generated-notes.json > changelog.md
+
+          signing="$(cat release-assets/SIGNING_STATUS.txt)"
+          if printf '%s' "$signing" | grep -qi 'self-signed'; then
+            signing_note="Self-signed certificate. Windows may show an unknown-publisher or SmartScreen warning. Verify the SHA-256 checksum and the attached certificate thumbprint; install the public certificate only if you trust the publisher."
+          elif printf '%s' "$signing" | grep -qi 'unsigned'; then
+            signing_note="An unknown-publisher warning may appear. Verify the SHA-256 checksum before running the installer or portable build."
+          else
+            signing_note="Artifacts are Authenticode signed; a SmartScreen warning is not expected."
+          fi
+
+          cat > release-notes.md <<EOF
+          ## MechKeys ${VERSION}
+
+          ### Downloads
+
+          - **Windows portable** — \`MechKeys-${VERSION}-onedir-win64.zip\`
+          - **Windows installer** — \`MechKeys-${VERSION}-Setup.exe\`
+          - **Code-signing certificate** — \`MechKeys-code-signing.cer\` (self-signed; verify the thumbprint before trusting)
+          - **Linux portable** — \`MechKeys-${VERSION}-linux-x86_64.tar.gz\`
+          - **Debian/Ubuntu package** — \`MechKeys-${VERSION}-amd64.deb\`
+
+          ### Verification
+
+          - SHA-256 checksums for every file: \`SHA256SUMS-${VERSION}.txt\`
+          - Signing: ${signing}
+          - Windows SmartScreen: ${signing_note}
+          - Internal release verification evidence is retained privately.
+
+          ### Changelog
+
+          EOF
+          cat changelog.md >> release-notes.md
+
+      - name: Create or update draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.validate.outputs.tag }}
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          if gh release view "$TAG" --json isDraft --jq '.isDraft' >/tmp/mechkeys-draft 2>/dev/null; then
+            if [ "$(cat /tmp/mechkeys-draft)" != "true" ]; then
+              echo "A published release already exists for ${TAG}; refusing to overwrite it." >&2
+              exit 1
+            fi
+            gh release upload "$TAG" release-assets/* --clobber
+            gh release edit "$TAG" --draft --title "MechKeys ${VERSION}" --notes-file release-notes.md
+          else
+            gh release create "$TAG" \
+              --draft \
+              --verify-tag \
+              --title "MechKeys ${VERSION}" \
+              --notes-file release-notes.md \
+              release-assets/*
+          fi
+
+          release_url="$(gh release view "$TAG" --json url --jq .url)"
+          echo "Draft release created: $release_url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload combined checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MechKeys-release-${{ needs.validate.outputs.version }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            release-assets/SHA256SUMS-*.txt
+            release-assets/SIGNING_STATUS.txt
