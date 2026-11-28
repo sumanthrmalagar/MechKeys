@@ -133,7 +133,7 @@ The full install, autostart, and packaging notes are under [Install / autostart]
 
 ## Trust is part of the download
 
-**Self-signed, disclosed.** Windows artifacts are Authenticode signed with the project certificate. The release includes `MechKeys-code-signing.cer` and `SIGNING_STATUS.txt`; verify the SHA-256 checksum and the certificate thumbprint before running. SmartScreen may still warn. The certificate is not trusted by default.
+**Self-signed, disclosed.** Windows binaries are **self-signed** with the project certificate. The release includes `MechKeys-code-signing.cer` and `SIGNING_STATUS.txt`; verify the SHA-256 checksum and the certificate thumbprint before running. SmartScreen may still warn. The certificate is not trusted by default.
 
 **No telemetry.** No account, no usage reporting, no typed characters. Per-app auto-mute reads the foreground process name only.
 
