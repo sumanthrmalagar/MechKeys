@@ -181,8 +181,17 @@ class SoundPackReleaseGateTests(unittest.TestCase):
         self.assertIn("linux-*.tar.gz", linux)
 
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("currently **unsigned**", readme)
+        self.assertIn("**self-signed**", readme)
+        self.assertIn("MechKeys-code-signing.cer", readme)
         self.assertIn("SmartScreen", readme)
+        self.assertIn("MECHKEYS_SIGN_SELF_SIGNED", windows)
+        self.assertIn("SELF-SIGNED", windows)
+        self.assertIn("MechKeys-code-signing.cer", windows)
+
+    def test_signing_timestamp_url_is_valid(self):
+        ps1 = (ROOT / "build-release.ps1").read_text(encoding="utf-8")
+        self.assertIn("http://timestamp.digicert.com", ps1)
+        self.assertNotIn("https://timestamp.digicert.com", ps1)
 
     def test_signing_password_is_not_a_signtool_command_line_argument(self):
         ps1 = (ROOT / "build-release.ps1").read_text(encoding="utf-8")
