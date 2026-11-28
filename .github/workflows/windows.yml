@@ -119,6 +119,10 @@ jobs:
           SIGN_CERT_B64: ${{ secrets.MECHKEYS_SIGN_CERT }}
           SIGN_CERT_PASSWORD: ${{ secrets.MECHKEYS_SIGN_PASSWORD }}
         run: |
+          function Write-Marker([string]$Message) {
+            Write-Host ("[{0}] {1}" -f [DateTime]::UtcNow.ToString("HH:mm:ss"), $Message)
+          }
+
           if (-not $env:SIGN_CERT_B64) {
             Write-Host "No signing certificate secret; building unsigned."
             exit 0
@@ -132,30 +136,60 @@ jobs:
             $pfx,
             [Convert]::FromBase64String($env:SIGN_CERT_B64)
           )
+          Write-Marker "PFX written: $((Get-Item $pfx).Length) bytes"
 
           $secure = ConvertTo-SecureString $env:SIGN_CERT_PASSWORD -AsPlainText -Force
-          $cert = @(
-            Import-PfxCertificate `
-              -FilePath $pfx `
-              -CertStoreLocation Cert:\CurrentUser\My `
-              -Password $secure
-          ) | Select-Object -First 1
+          Write-Marker "Loading the certificate from the PFX"
+          $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new(
+            $pfx,
+            $secure,
+            [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::UserKeySet -bor
+              [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::PersistKeySet
+          )
           if (-not $cert) { throw "The PFX did not contain a certificate." }
+          Write-Marker "Certificate loaded: $($cert.Thumbprint)"
+
+          $myStore = [System.Security.Cryptography.X509Certificates.X509Store]::new("My", "CurrentUser")
+          try {
+            $myStore.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+            $myStore.Add($cert)
+          }
+          finally {
+            $myStore.Close()
+          }
+          Write-Marker "Certificate added to CurrentUser My"
 
           $cer = Join-Path $env:RUNNER_TEMP "MechKeys-code-signing.cer"
-          Export-Certificate -Cert $cert -FilePath $cer -Type CERT | Out-Null
-          # certutil prompts for interactive consent before adding a root CA,
-          # which hangs on a headless runner. Import-Certificate writes to the
-          # store through the certificate APIs without any UI.
-          Import-Certificate -FilePath $cer -CertStoreLocation Cert:\CurrentUser\Root | Out-Null
-          Import-Certificate -FilePath $cer -CertStoreLocation Cert:\CurrentUser\TrustedPublisher | Out-Null
+          [IO.File]::WriteAllBytes(
+            $cer,
+            $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert)
+          )
+          Write-Marker "Public certificate exported to $cer"
+
+          # Add the public certificate to the trust stores through the
+          # certificate APIs. certutil and the certificate wizard show an
+          # interactive consent dialog for a root CA, which hangs on a
+          # headless runner.
+          $publicCert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($cer)
+          foreach ($storeName in @("Root", "TrustedPublisher")) {
+            Write-Marker "Opening CurrentUser $storeName"
+            $store = [System.Security.Cryptography.X509Certificates.X509Store]::new($storeName, "CurrentUser")
+            try {
+              $store.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+              $store.Add($publicCert)
+            }
+            finally {
+              $store.Close()
+            }
+            Write-Marker "Certificate added to CurrentUser $storeName"
+          }
 
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item $cer "dist\MechKeys-code-signing.cer" -Force
 
           "MECHKEYS_SIGN_CERT=$pfx" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "MECHKEYS_SIGN_THUMBPRINT=$($cert.Thumbprint)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          Write-Host "Imported signing certificate $($cert.Thumbprint)"
+          Write-Marker "Imported signing certificate $($cert.Thumbprint)"
 
       - name: Build Windows artifacts
         shell: pwsh
