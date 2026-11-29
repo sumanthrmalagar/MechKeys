@@ -1,4 +1,4 @@
-<img src="assets/brand/mechkeys-symbol-128.png" width="28" height="28" alt="MechKeys M Key logo" align="middle"> **MechKeys** <sub>README / v1.7.1</sub>
+<img src="assets/brand/mechkeys-symbol-128.png" width="28" height="28" alt="MechKeys M Key logo" align="middle"> **MechKeys** <sub>README / v1.8.0</sub>
 
 # The switch you chose,<br> everywhere you type.
 
@@ -53,7 +53,7 @@ One scrollable page, one Save button. The window follows the OS light or dark th
 
 | Categories<br><sub>Nine groups · gain</sub> | Automation<br><sub>Process names only</sub> | About<br><sub>Device · latency · cache</sub> |
 |:---:|:---:|:---:|
-| [![MechKeys Settings, Categories tab, listing nine key groups with gain sliders](assets/screenshots/categories.png)](assets/screenshots/categories.png) | [![MechKeys Settings, Automation tab, with per-app auto-mute, microphone mute, and opt-in mouse click sounds](assets/screenshots/automation.png)](assets/screenshots/automation.png) | [![MechKeys About window showing version 1.7.1, output device, sample rate, latency, and diagnostics links](assets/screenshots/about.png)](assets/screenshots/about.png) |
+| [![MechKeys Settings, Categories tab, listing nine key groups with gain sliders](assets/screenshots/categories.png)](assets/screenshots/categories.png) | [![MechKeys Settings, Automation tab, with per-app auto-mute, microphone mute, and opt-in mouse click sounds](assets/screenshots/automation.png)](assets/screenshots/automation.png) | [![MechKeys About window showing the output device, sample rate, latency, and diagnostics links](assets/screenshots/about.png)](assets/screenshots/about.png) |
 
 </details>
 
@@ -1160,4 +1160,4 @@ third-party audio.
 MechKeys is not affiliated with or endorsed by any keyboard or switch
 manufacturer. Brand names describe the recorded switches.
 
-*MechKeys 1.7.1 · MIT · Windows & Linux.*
+*MechKeys 1.8.0 · MIT · Windows & Linux.*
