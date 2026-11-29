@@ -375,6 +375,13 @@ class SettingsWindow:
                 canvas.winfo_width(), body.winfo_reqwidth(), 1
             )
             canvas.itemconfigure(window, width=width)
+            # The horizontal bar is only useful when the body really is wider
+            # than the viewport; at normal sizes it is a permanent distraction.
+            bbox = canvas.bbox("all")
+            if bbox and (bbox[2] - bbox[0]) > canvas.winfo_width() + 1:
+                horizontal.grid()
+            else:
+                horizontal.grid_remove()
 
         body.bind("<Configure>", resize)
         canvas.bind("<Configure>", resize)
