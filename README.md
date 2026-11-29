@@ -1,4 +1,4 @@
-<img src="installer/mechkeys.png" width="28" height="28" alt="" align="middle"> **MechKeys** <sub>README / v1.7.1</sub>
+<img src="assets/brand/mechkeys-symbol-128.png" width="28" height="28" alt="MechKeys M Key logo" align="middle"> **MechKeys** <sub>README / v1.7.1</sub>
 
 # The switch you chose,<br> everywhere you type.
 
@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Packs](https://img.shields.io/badge/sound%20packs-11-a94f2c)
+![Packs](https://img.shields.io/badge/sound%20packs-11-EC4D26)
 
 **Download:** [GitHub Releases](https://github.com/sumanthrmalagar/MechKeys/releases) — Windows portable zip and installer, Linux tar.gz and .deb. **Source:** [sumanthrmalagar/MechKeys](https://github.com/sumanthrmalagar/MechKeys)
 

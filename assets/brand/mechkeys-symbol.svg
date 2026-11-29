@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">MechKeys M Key symbol</title>
+  <desc id="desc">A bone keycap with an orange die-cut rim, black backing and a geometric M.</desc>
+  <path fill="#0A0A0A" d="M 67 40 L 179 40 A 58 58 0 0 1 237 98 L 237 170 A 58 58 0 0 1 179 228 L 67 228 A 38 38 0 0 1 29 190 L 29 78 A 38 38 0 0 1 67 40 Z"/>
+  <path fill="#EC4D26" d="M 57 28 L 169 28 A 58 58 0 0 1 227 86 L 227 158 A 58 58 0 0 1 169 216 L 57 216 A 38 38 0 0 1 19 178 L 19 66 A 38 38 0 0 1 57 28 Z"/>
+  <path fill="#E1D5BD" d="M 58 41 L 170 41 A 44 44 0 0 1 214 85 L 214 159 A 44 44 0 0 1 170 203 L 58 203 A 26 26 0 0 1 32 177 L 32 67 A 26 26 0 0 1 58 41 Z"/>
+  <path fill="#0A0A0A" d="M 63 174 L 63 70 L 89 70 L 123 130 L 157 70 L 183 70 L 183 174 L 157 174 L 157 110 L 123 166 L 89 110 L 89 174 Z"/>
+</svg>

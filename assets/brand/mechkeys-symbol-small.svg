@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">MechKeys M Key symbol, small cut</title>
+  <desc id="desc">Small-size cut: a thicker orange rim, a larger bone face and no backing, for 16 to 32 px.</desc>
+  <path fill="#EC4D26" d="M 68 16 L 188 16 A 52 52 0 0 1 240 68 L 240 188 A 52 52 0 0 1 188 240 L 68 240 A 52 52 0 0 1 16 188 L 16 68 A 52 52 0 0 1 68 16 Z"/>
+  <path fill="#E1D5BD" d="M 68 38 L 188 38 A 30 30 0 0 1 218 68 L 218 188 A 30 30 0 0 1 188 218 L 68 218 A 30 30 0 0 1 38 188 L 38 68 A 30 30 0 0 1 68 38 Z"/>
+  <path fill="#0A0A0A" d="M 68 180 L 68 76 L 94 76 L 128 136 L 162 76 L 188 76 L 188 180 L 162 180 L 162 116 L 128 172 L 94 116 L 94 180 Z"/>
+</svg>

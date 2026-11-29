@@ -17,7 +17,60 @@ from .utils import APP_NAME, open_path
 
 STATUS_VERIFIED = "#1b7f3a"
 STATUS_UNVERIFIED = "#b3261e"
+
+# Prototype palettes for the theme preview package. The app still follows the
+# OS by default; set ``MECHKEYS_THEME`` (or pass ``theme=``) to force one of
+# these while capturing screenshots. "light" keeps the native Windows theme.
+THEMES: dict[str, dict[str, str]] = {
+    "midnight": {
+        "background": "#1f1f1f",
+        "surface": "#2a2a2a",
+        "field": "#333333",
+        "foreground": "#e8e8e8",
+        "muted": "#a8a8a8",
+        "accent": "#3b6ea8",
+        "accent_text": "#ffffff",
+        "border": "#4a4a4a",
+        "button_active": "#3a3a3a",
+        "disabled": "#262626",
+        "disabled_text": "#777777",
+        "verified": "#7ee2a8",
+        "unverified": "#ff8a80",
+    },
+    "paper": {
+        "background": "#f4efe6",
+        "surface": "#e9e0d2",
+        "field": "#fffaf2",
+        "foreground": "#2b2621",
+        "muted": "#6b6258",
+        "accent": "#a94f2c",
+        "accent_text": "#fffaf2",
+        "border": "#d5c7b4",
+        "button_active": "#e0d5c4",
+        "disabled": "#ded5c8",
+        "disabled_text": "#948a7e",
+        "verified": "#2f6b46",
+        "unverified": "#a33a2f",
+    },
+    "nord": {
+        "background": "#2e3440",
+        "surface": "#3b4252",
+        "field": "#434c5e",
+        "foreground": "#eceff4",
+        "muted": "#aeb8c9",
+        "accent": "#88c0d0",
+        "accent_text": "#2e3440",
+        "border": "#4c566a",
+        "button_active": "#434c5e",
+        "disabled": "#353b49",
+        "disabled_text": "#7f8a9e",
+        "verified": "#a3be8c",
+        "unverified": "#cf8a8a",
+    },
+}
+_THEME_ALIASES = {"dark": "midnight", "light": "light"}
 _DARK = False
+_ACTIVE_PALETTE: dict[str, str] | None = None
 
 
 def prefers_dark_theme() -> bool:
@@ -59,7 +112,25 @@ def is_dark_theme() -> bool:
     return _DARK
 
 
+def resolve_theme(theme: str | None = None, dark: bool | None = None) -> str:
+    """Return a theme name for ``theme``, ``MECHKEYS_THEME`` or the OS.
+
+    Prototype names are ``midnight``, ``paper`` and ``nord``. ``light`` keeps
+    the native Windows theme; an unknown value falls back to the OS scheme.
+    """
+    requested = (theme or os.environ.get("MECHKEYS_THEME", "")).strip().casefold()
+    requested = _THEME_ALIASES.get(requested, requested)
+    if requested in THEMES:
+        return requested
+    if requested == "light":
+        return "light"
+    os_dark = prefers_dark_theme() if dark is None else bool(dark)
+    return "midnight" if os_dark else "light"
+
+
 def window_background() -> str:
+    if _ACTIVE_PALETTE is not None:
+        return _ACTIVE_PALETTE["background"]
     return "#1f1f1f" if _DARK else "#f0f0f0"
 
 
@@ -83,123 +154,179 @@ def set_window_icon(window: tk.Misc, app) -> None:
             pass
 
 
-def apply_style(
-    dark: bool | None = None, *, master: tk.Misc | None = None
-) -> ttk.Style:
-    """Apply a consistent light or dark ttk theme.
-
-    ``dark=None`` follows the OS setting. The ``clam`` theme is used for dark
-    mode because the native Windows theme ignores most colour overrides.
-    Pass ``master`` (the window) so windows created in different threads do not
-    share the process-wide default Tk interpreter.
-    """
-    global _DARK
-    _DARK = prefers_dark_theme() if dark is None else bool(dark)
-    style = ttk.Style(master)
-    themes = ("clam",) if _DARK else ("vista", "clam", "default")
-    for theme in themes:
+def _use_theme(style: ttk.Style, names: tuple[str, ...]) -> None:
+    for name in names:
         try:
-            if theme in style.theme_names():
-                style.theme_use(theme)
-                break
+            if name in style.theme_names():
+                style.theme_use(name)
+                return
         except Exception:
             continue
 
-    if _DARK:
-        background = "#1f1f1f"
-        surface = "#2a2a2a"
-        field = "#333333"
-        foreground = "#e8e8e8"
-        muted = "#a8a8a8"
-        accent = "#3b6ea8"
-        style.configure(
-            ".",
-            background=background,
-            foreground=foreground,
-            fieldbackground=field,
-            bordercolor="#4a4a4a",
-            lightcolor="#4a4a4a",
-            darkcolor="#151515",
-        )
-        style.configure("TFrame", background=background)
-        style.configure("TLabel", background=background, foreground=foreground)
-        style.configure("Muted.TLabel", background=background, foreground=muted)
-        style.configure("Title.TLabel", background=background, foreground=foreground)
-        style.configure("TButton", background=surface, foreground=foreground)
-        style.map(
-            "TButton",
-            background=[("active", "#3a3a3a"), ("disabled", "#262626")],
-            foreground=[("disabled", "#777777")],
-        )
-        style.configure(
-            "TCheckbutton", background=background, foreground=foreground
-        )
-        style.configure(
-            "TRadiobutton", background=background, foreground=foreground
-        )
-        style.map(
-            "TCheckbutton",
-            background=[("active", background)],
-            foreground=[("disabled", "#777777")],
-        )
-        style.map(
-            "TRadiobutton",
-            background=[("active", background)],
-            foreground=[("disabled", "#777777")],
-        )
-        style.configure("TNotebook", background=background, borderwidth=0)
-        style.configure(
-            "TNotebook.Tab",
-            background=surface,
-            foreground=muted,
-            padding=(12, 6),
-        )
-        style.map(
-            "TNotebook.Tab",
-            background=[("selected", background)],
-            foreground=[("selected", foreground)],
-        )
-        style.configure("TEntry", fieldbackground=field, foreground=foreground)
-        style.configure(
-            "TCombobox",
-            fieldbackground=field,
-            background=surface,
-            foreground=foreground,
-            arrowcolor=foreground,
-        )
-        style.map(
-            "TCombobox",
-            fieldbackground=[("readonly", field)],
-            foreground=[("readonly", foreground)],
-        )
-        style.configure("TSpinbox", fieldbackground=field, foreground=foreground)
-        style.configure("TScale", background=background, troughcolor=field)
-        style.configure(
-            "TLabelframe", background=background, bordercolor="#4a4a4a"
-        )
-        style.configure(
-            "TLabelframe.Label", background=background, foreground=foreground
-        )
-        style.configure(
-            "Treeview",
-            background=surface,
-            fieldbackground=surface,
-            foreground=foreground,
-        )
-        style.map(
-            "Treeview",
-            background=[("selected", accent)],
-            foreground=[("selected", "#ffffff")],
-        )
-        style.configure(
-            "Treeview.Heading", background=surface, foreground=foreground
-        )
-        style.configure("TScrollbar", background=surface, troughcolor=background)
-    else:
+
+def _apply_palette(style: ttk.Style, palette: dict[str, str]) -> None:
+    background = palette["background"]
+    surface = palette["surface"]
+    field = palette["field"]
+    foreground = palette["foreground"]
+    muted = palette["muted"]
+    accent = palette["accent"]
+    border = palette["border"]
+    style.configure(
+        ".",
+        background=background,
+        foreground=foreground,
+        fieldbackground=field,
+        bordercolor=border,
+        lightcolor=border,
+        darkcolor=background,
+    )
+    style.configure("TFrame", background=background)
+    style.configure("TLabel", background=background, foreground=foreground)
+    style.configure("Muted.TLabel", background=background, foreground=muted)
+    style.configure(
+        "Title.TLabel",
+        background=background,
+        foreground=foreground,
+        font=("Segoe UI", 11, "bold"),
+    )
+    style.configure("TButton", background=surface, foreground=foreground)
+    style.map(
+        "TButton",
+        background=[
+            ("active", palette["button_active"]),
+            ("disabled", palette["disabled"]),
+        ],
+        foreground=[("disabled", palette["disabled_text"])],
+    )
+    style.configure(
+        "TCheckbutton",
+        background=background,
+        foreground=foreground,
+        indicatorbackground=field,
+        indicatorforeground=accent,
+        upperbordercolor=border,
+        lowerbordercolor=border,
+    )
+    style.configure(
+        "TRadiobutton",
+        background=background,
+        foreground=foreground,
+        indicatorbackground=field,
+        indicatorforeground=accent,
+        upperbordercolor=border,
+        lowerbordercolor=border,
+    )
+    style.map(
+        "TCheckbutton",
+        background=[("active", background)],
+        foreground=[("disabled", palette["disabled_text"])],
+    )
+    style.map(
+        "TRadiobutton",
+        background=[("active", background)],
+        foreground=[("disabled", palette["disabled_text"])],
+    )
+    style.configure("TNotebook", background=background, borderwidth=0)
+    style.configure(
+        "TNotebook.Tab",
+        background=surface,
+        foreground=muted,
+        padding=(12, 6),
+    )
+    style.map(
+        "TNotebook.Tab",
+        background=[("selected", background)],
+        foreground=[("selected", foreground)],
+    )
+    style.configure(
+        "TEntry",
+        fieldbackground=field,
+        foreground=foreground,
+        insertcolor=foreground,
+    )
+    style.configure(
+        "TCombobox",
+        fieldbackground=field,
+        background=surface,
+        foreground=foreground,
+        arrowcolor=foreground,
+    )
+    style.map(
+        "TCombobox",
+        fieldbackground=[("readonly", field)],
+        foreground=[("readonly", foreground)],
+    )
+    style.configure(
+        "TSpinbox",
+        fieldbackground=field,
+        foreground=foreground,
+        arrowcolor=foreground,
+        insertcolor=foreground,
+    )
+    style.configure("TScale", background=background, troughcolor=field)
+    style.configure("TLabelframe", background=background, bordercolor=border)
+    style.configure(
+        "TLabelframe.Label", background=background, foreground=foreground
+    )
+    style.configure(
+        "Treeview",
+        background=surface,
+        fieldbackground=surface,
+        foreground=foreground,
+    )
+    style.map(
+        "Treeview",
+        background=[("selected", accent)],
+        foreground=[("selected", palette["accent_text"])],
+    )
+    style.configure(
+        "Treeview.Heading", background=surface, foreground=foreground
+    )
+    style.configure("TScrollbar", background=surface, troughcolor=background)
+    style.configure(
+        "TProgressbar",
+        background=accent,
+        troughcolor=field,
+        bordercolor=border,
+        lightcolor=accent,
+        darkcolor=accent,
+    )
+    style.configure("TPanedwindow", background=background)
+
+
+def apply_style(
+    dark: bool | None = None,
+    *,
+    master: tk.Misc | None = None,
+    theme: str | None = None,
+) -> ttk.Style:
+    """Apply the selected ttk theme.
+
+    ``dark=None`` follows the OS setting. ``MECHKEYS_THEME`` (or ``theme=``)
+    selects one of the prototype palettes: ``midnight``, ``paper`` or ``nord``.
+    ``light`` keeps the native Windows theme. Pass ``master`` (the window) so
+    windows created in different threads do not share the process-wide default
+    Tk interpreter.
+    """
+    global _DARK, _ACTIVE_PALETTE
+    name = resolve_theme(theme, dark)
+    style = ttk.Style(master)
+
+    if name == "light":
+        _DARK = False
+        _ACTIVE_PALETTE = None
+        _use_theme(style, ("vista", "clam", "default"))
         style.configure("Title.TLabel", font=("Segoe UI", 11, "bold"))
         style.configure("Muted.TLabel", foreground="#555555")
         style.configure("Status.TLabel", font=("Segoe UI", 9, "bold"))
-    style.configure("Title.TLabel", font=("Segoe UI", 11, "bold"))
+        return style
+
+    palette = THEMES[name]
+    _DARK = name != "paper"
+    _ACTIVE_PALETTE = palette
+    _use_theme(style, ("clam",))
+    _apply_palette(style, palette)
     style.configure("Status.TLabel", font=("Segoe UI", 9, "bold"))
     return style
 
@@ -213,6 +340,9 @@ def status_text(pack: PackInfo) -> str:
 
 
 def status_color(pack: PackInfo) -> str:
+    if _ACTIVE_PALETTE is not None:
+        key = "verified" if pack.verified else "unverified"
+        return _ACTIVE_PALETTE[key]
     if _DARK:
         return "#7ee2a8" if pack.verified else "#ff8a80"
     return STATUS_VERIFIED if pack.verified else STATUS_UNVERIFIED
@@ -328,6 +458,7 @@ def pack_manager_available(app) -> bool:
 
 __all__ = [
     "APP_NAME",
+    "THEMES",
     "add_pack_info",
     "apply_style",
     "is_dark_theme",
@@ -337,6 +468,7 @@ __all__ = [
     "pack_label",
     "pack_manager_available",
     "prefers_dark_theme",
+    "resolve_theme",
     "set_window_icon",
     "status_color",
     "status_text",
