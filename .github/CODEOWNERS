@@ -1,0 +1,9 @@
+# CI, release and packaging changes should always be reviewed by the
+# maintainer. Enable "Require review from Code Owners" in the branch ruleset
+# if additional collaborators are added.
+
+/.github/          @sumanthrmalagar
+/installer/        @sumanthrmalagar
+/install.ps1       @sumanthrmalagar
+/build-release.ps1 @sumanthrmalagar
+/build-release.sh  @sumanthrmalagar
