@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-MechKeys currently supports the latest 1.7.x release. Older releases may not
+MechKeys currently supports the latest 1.8.x release. Older releases may not
 receive security fixes.
 
 ## Reporting a vulnerability

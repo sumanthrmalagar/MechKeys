@@ -42,9 +42,11 @@ if (
 
 if "--input-worker" in sys.argv[1:]:
     # Keep the worker lightweight: it only needs the input stack, not the tray,
-    # PortAudio or the pack library. The raw-key stdout protocol is restricted
-    # to the parent-spawned worker so running this flag manually cannot print a
-    # keystroke stream to a terminal or shell transcript.
+    # PortAudio or the pack library. The raw-key stdout protocol requires
+    # MECHKEYS_INPUT_WORKER=1 so a normal `--input-worker` launch refuses to
+    # print keys by accident. This is an accident guard, not a security
+    # boundary: any process in the same user account can set the variable and
+    # read the stream (see SECURITY.md, "Scope").
     from mechkeys.windows_input import run_input_worker, worker_authorized
 
     if not worker_authorized():

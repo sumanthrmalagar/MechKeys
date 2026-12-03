@@ -61,6 +61,7 @@ class SoundPackReleaseGateTests(unittest.TestCase):
             self.assertTrue(metadata.get("verified"), pack_id)
             self.assertTrue(metadata.get("license_evidence"), pack_id)
             self.assertTrue((folder / "LICENSE.txt").is_file(), pack_id)
+            self.assertTrue((folder / "ATTRIBUTION.md").is_file(), pack_id)
             self.assertTrue(any(folder.rglob("*.wav")), pack_id)
 
     def test_default_pack_is_approved_and_consistent(self):
@@ -165,6 +166,11 @@ class SoundPackReleaseGateTests(unittest.TestCase):
         self.assertIn("generate-notes", release)
         self.assertIn("sha256sum -c", release)
         self.assertIn("refusing to overwrite", release)
+        # Tag releases fail before packaging if the signing secrets are gone,
+        # rather than silently building unsigned and failing at publish.
+        self.assertIn("Verify Windows signing secrets", release)
+        self.assertIn("MECHKEYS_SIGN_CERT", release)
+        self.assertIn("MECHKEYS_SIGN_PASSWORD", release)
 
         windows = (ROOT / ".github" / "workflows" / "windows.yml").read_text(
             encoding="utf-8"

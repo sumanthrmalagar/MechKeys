@@ -277,8 +277,9 @@ mechkeys
 `build-release.sh` creates its own `.venv-linux` environment and runs the unit
 tests before packaging. On a headless machine, install `xvfb`; the script
 re-runs itself under `xvfb-run` when no display is available. GitHub Actions
-builds the Linux packages on every push, and runs the unit tests, coverage gate,
-`--validate`, Ruff and Mypy on Windows in `.github/workflows/windows.yml`.
+runs the unit tests, coverage gate, `--validate`, Ruff and Mypy on Windows for
+every push. Linux and Windows packages are built only on manual dispatch or
+when the release workflow requests them.
 
 Linux paths: config `~/.config/MechKeys/config.json`, packs
 `~/.local/share/MechKeys/packs`, logs
@@ -1102,7 +1103,6 @@ mechkeys/icon.py        generated on/off tray icons
 mechkeys/startup.py     Startup / Start Menu shortcuts
 mechkeys/utils.py       paths, logging, message boxes, single instance
 sounds/packs/           eleven released sound packs + third-party notices
-sounds/packs-unverified/ deleted Personal use imports (ignored; guard path)
 PACK_SCHEMA.md          pack.json/config.json field reference
 tests/                  unit + live tests + manual audio benchmark
 .github/workflows/      CI builds (Linux and Windows)

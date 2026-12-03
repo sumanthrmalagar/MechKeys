@@ -68,17 +68,48 @@ class LogSanitizerTests(unittest.TestCase):
             self.assertNotIn("KeyB", tail)
             self.assertIn("Key sound: regular", tail)
 
-    def test_stale_legacy_trace_files_are_removed_and_live_ones_kept(self):
+    def test_stale_legacy_trace_files_are_removed_and_current_traces_kept(self):
         with tempfile.TemporaryDirectory() as tmp:
             old = Path(tmp) / "mechkeys-trace-123.log"
             live = Path(tmp) / "mechkeys-trace-456.log"
-            old.write_text("1\tqueued\tKeyA\t1\n", encoding="utf-8")
+            current = Path(tmp) / "mechkeys-trace-789-1.log"
+            old.write_text(
+                "# millis\tpoint\tkey\tduration_ms\n"
+                "1.000\tqueued\tKeyA\t1.000\n",
+                encoding="utf-8",
+            )
             live.write_text("1\tqueued\tKeyB\t1\n", encoding="utf-8")
+            current.write_text(
+                "# millis\tpoint\tevent\tduration_ms\n"
+                "1.000\tqueued\te42\t1.000\n"
+                "2.000\tqueued\t-\t0.500\n",
+                encoding="utf-8",
+            )
             very_old = 1_600_000_000
             os.utime(old, (very_old, very_old))
+            os.utime(current, (very_old, very_old))
             self.assertEqual(purge_legacy_trace_files(Path(tmp)), 1)
             self.assertFalse(old.exists())
             self.assertTrue(live.exists())
+            self.assertTrue(current.exists())
+
+    def test_headerless_legacy_trace_rows_are_still_removed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            headerless = Path(tmp) / "mechkeys-trace-100.log"
+            headerless.write_text("1.000\tqueued\tSpace\t1.000\n", encoding="utf-8")
+            very_old = 1_600_000_000
+            os.utime(headerless, (very_old, very_old))
+            self.assertEqual(purge_legacy_trace_files(Path(tmp)), 1)
+            self.assertFalse(headerless.exists())
+
+    def test_empty_or_unrecognised_trace_file_is_kept(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            empty = Path(tmp) / "mechkeys-trace-101.log"
+            empty.write_text("", encoding="utf-8")
+            very_old = 1_600_000_000
+            os.utime(empty, (very_old, very_old))
+            self.assertEqual(purge_legacy_trace_files(Path(tmp)), 0)
+            self.assertTrue(empty.exists())
 
 
 class DummyInputLogTests(unittest.TestCase):
