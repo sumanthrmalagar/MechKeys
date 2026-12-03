@@ -2,8 +2,8 @@
 # PyInstaller matches THIRD_PARTY_NOTICES.md; update both files together.
 -r requirements.txt
 pyinstaller==6.22.3
-ruff==0.17.5
+ruff==0.17.6
 mypy==2.4.1
-coverage==7.17.3; python_version >= "3.11"
+coverage==7.18.0; python_version >= "3.11"
 coverage>=7.6,<8; python_version < "3.11"
 pip-audit==2.10.1
