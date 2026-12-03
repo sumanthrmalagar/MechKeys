@@ -6,7 +6,8 @@ Each pack keeps its own license and attribution. See:
 
 - `sounds/packs/THIRD_PARTY_NOTICES.md` for the complete included-pack list,
   license texts and evidence.
-- Each pack's `LICENSE.txt` for the original notice.
+- Each pack's `LICENSE.txt` and `ATTRIBUTION.md` for the original notice and
+  pack-specific provenance.
 - `sounds/UNVERIFIED_PACKS.md` for five local imports whose source was found but
   whose license was **Personal use only**; their audio was removed from the
   project.

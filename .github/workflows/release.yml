@@ -104,6 +104,26 @@ jobs:
           echo "Ref: $ref"
           echo "Create draft release: $create_release"
 
+      - name: Verify Windows signing secrets
+        if: steps.release.outputs.create_release == 'true'
+        shell: bash
+        env:
+          SIGN_CERT: ${{ secrets.MECHKEYS_SIGN_CERT }}
+          SIGN_PASSWORD: ${{ secrets.MECHKEYS_SIGN_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          # A tag release must be signed: SECURITY.md promises a self-signed
+          # Windows binary. Check before packaging so a rotated or missing
+          # secret fails in minutes, not after the build at artifact publish.
+          missing=""
+          [ -n "$SIGN_CERT" ] || missing="$missing MECHKEYS_SIGN_CERT"
+          [ -n "$SIGN_PASSWORD" ] || missing="$missing MECHKEYS_SIGN_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Tag releases require signing secrets:$missing. Restore them under Settings > Secrets and variables > Actions, or use a workflow_dispatch dry run without a tag."
+            exit 1
+          fi
+
   windows:
     needs: validate
     uses: ./.github/workflows/windows.yml

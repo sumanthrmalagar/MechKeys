@@ -38,10 +38,19 @@ _TRACE_ROW = re.compile(
     re.MULTILINE,
 )
 _TRACE_HEADER = re.compile(r"^# millis\tpoint\tkey\tduration_ms$", re.MULTILINE)
+_TRACE_CURRENT_HEADER = re.compile(
+    r"^# millis\tpoint\tevent\tduration_ms$", re.MULTILINE
+)
+# Current trace rows carry only an opaque event token, or "-" when the row has
+# no token.  Any other third column is a legacy physical key name.
+_TRACE_CURRENT_TOKEN = re.compile(r"^(?:e[0-9]{1,12}|-)$")
 
 # A single log file is capped by RotatingFileHandler at 1 MB.  This is only a
 # safety bound for unusual hand-copied files.
 MAX_SCRUB_BYTES = 32 * 1024 * 1024
+# The trace header is always the first line, so a small prefix identifies the
+# format without reading an arbitrarily large trace into memory.
+TRACE_INSPECT_BYTES = 64 * 1024
 
 
 def sanitize_log_text(text: str) -> str:
@@ -116,14 +125,46 @@ def scrub_log_files(log_path: Path) -> int:
     return changed
 
 
+def _is_legacy_trace_file(path: Path) -> bool:
+    """Return True only when a trace file positively uses the legacy format.
+
+    Current builds write ``# millis point event duration_ms`` and opaque event
+    tokens.  Older builds wrote a ``key`` header and physical key names.  The
+    distinction matters because deleting an unrecognised file would destroy the
+    user's own trace history, so unknown or empty files are kept.
+    """
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            sample = handle.read(TRACE_INSPECT_BYTES)
+    except OSError:
+        return False
+    if _TRACE_CURRENT_HEADER.search(sample):
+        return False
+    if _TRACE_HEADER.search(sample):
+        return True
+    for line in sample.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        fields = line.split("\t")
+        if len(fields) < 3:
+            continue
+        token = fields[2]
+        # A current row is conclusive: keep the file even if an earlier line
+        # happens to contain something that looks like a key name.
+        return bool(token) and not _TRACE_CURRENT_TOKEN.fullmatch(token)
+    return False
+
+
 def purge_legacy_trace_files(log_dir: Path, *, min_age_seconds: float = 300.0) -> int:
     """Delete stale trace files written by builds that recorded key names.
 
     Current builds write opaque event identifiers, but a trace produced by an
-    older build can contain a complete keystroke sequence.  Only files that
-    have not been modified recently are removed so a running tray app's live
-    trace (which may be from an older build during an upgrade) is not deleted
-    from under its writer.
+    older build can contain a complete keystroke sequence.  Only files in the
+    legacy format are removed, and only when they have not been modified
+    recently, so a running tray app's live trace (which may be from an older
+    build during an upgrade) is not deleted from under its writer.  Current
+    traces -- including previous sessions that the user chose to keep -- are
+    left alone.
     """
     removed = 0
     cutoff = time.time() - max(0.0, float(min_age_seconds))
@@ -136,6 +177,8 @@ def purge_legacy_trace_files(log_dir: Path, *, min_age_seconds: float = 300.0) -
             if candidate.is_symlink() or not candidate.is_file():
                 continue
             if candidate.stat().st_mtime > cutoff:
+                continue
+            if not _is_legacy_trace_file(candidate):
                 continue
             candidate.unlink()
             removed += 1

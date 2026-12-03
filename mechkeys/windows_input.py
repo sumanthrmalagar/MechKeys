@@ -409,7 +409,12 @@ def restart_delay(failures: int) -> float:
 
 
 def worker_authorized() -> bool:
-    """The raw-key stdout protocol is only for the parent-spawned worker."""
+    """Whether the worker opt-in variable is set.
+
+    This prevents an accidental raw-key stream from a manual
+    ``--input-worker`` launch. It is not a security boundary: a same-user
+    process can set the variable (see SECURITY.md scope).
+    """
     return os.environ.get(WORKER_ENV) == "1"
 
 

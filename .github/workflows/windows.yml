@@ -123,6 +123,9 @@ jobs:
             Write-Host ("[{0}] {1}" -f [DateTime]::UtcNow.ToString("HH:mm:ss"), $Message)
           }
 
+          # Manual packaging may be unsigned. Tag releases are gated earlier by
+          # release.yml's signing-secrets preflight, so a release build always
+          # takes the signed path below.
           if (-not $env:SIGN_CERT_B64) {
             Write-Host "No signing certificate secret; building unsigned."
             exit 0

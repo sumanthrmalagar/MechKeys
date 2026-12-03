@@ -1,7 +1,20 @@
-pynput>=1.8,<2
-evdev>=1.7; sys_platform == "linux"
-sounddevice>=0.5,<0.6
-numpy>=2.0
-pystray>=0.19,<0.20
-pillow>=10
-soundfile>=0.14,<0.15
+# Exact versions match the components recorded in THIRD_PARTY_NOTICES.md for
+# the Python 3.12 release artifacts. Update both files together so a later
+# rebuild does not silently change the bundled dependency set. Newer packages
+# that dropped Python 3.10/3.11 support keep a bounded range on those runtimes
+# so the source install still works as documented.
+pynput==1.8.2
+evdev==2.0.0; sys_platform == "linux" and python_version >= "3.11"
+evdev>=1.7,<2; sys_platform == "linux" and python_version < "3.11"
+sounddevice==0.5.6
+numpy==2.5.5; python_version >= "3.12"
+numpy>=2.0,<2.5; python_version < "3.12"
+pystray==0.19.5
+pillow==13.0.0; python_version >= "3.11"
+pillow>=10,<13; python_version < "3.11"
+soundfile==0.14.0
+# Transitive runtime versions recorded in THIRD_PARTY_NOTICES.md.
+six==1.17.0
+cffi==2.1.1
+pycparser==3.12
+typing_extensions==4.16.0

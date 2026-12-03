@@ -71,10 +71,12 @@ builds emitted:
 - raw trace rows `<millis>\t<point>\t<key>\t<duration>`
 
 At startup, `setup_logging()` scrubs the active log and its three rotated
-siblings in place, then deletes `mechkeys-trace-*.log` files in the state log
-directory. Scrubbing is best-effort: a locked or read-only log does not block
-startup. Diagnostic export applies the same sanitiser to the log tail again, so
-a legacy line is not exported even if in-place scrubbing was impossible.
+siblings in place, then deletes only stale legacy-format `mechkeys-trace-*.log`
+files in the state log directory. Current-format traces, including earlier
+sessions the user chose to keep, are left alone. Scrubbing is best-effort: a
+locked or read-only log does not block startup. Diagnostic export applies the
+same sanitiser to the log tail again, so a legacy line is not exported even if
+in-place scrubbing was impossible.
 
 ## Diagnostic bundles
 
